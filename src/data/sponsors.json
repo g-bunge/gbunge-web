@@ -222,6 +222,20 @@
       }
     },
     {
+      "name": "(유)새한플러스 김원만 회장님",
+      "main": true,
+      "logo": "/images/sponsors/saehan-plus.svg",
+      "about": null,
+      "support": {
+        "ko": "팀 운영 자금",
+        "en": "team funding"
+      },
+      "supportLead": {
+        "ko": "(유)새한플러스 김원만 회장님께서는 지붕이에 ",
+        "en": "Chairman Kim Won-man of Saehan Plus sponsors G-BungE with "
+      }
+    },
+    {
       "name": "SOSLAB",
       "logo": "/images/sponsors/soslab.svg",
       "url": "https://www.soslab.co",

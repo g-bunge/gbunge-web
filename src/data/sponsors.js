@@ -5,7 +5,7 @@ import data from './sponsors.json'
  *
  * partners: companies, in display order; also scrolled in the home page marquee
  *   name: as it should appear
- *   main: optional, true for the main sponsor, whose logo gets a big tile in the middle of the /sponsors grid
+ *   main: optional, true for a main sponsor, shown as a big tile in the Main Sponsors section of /sponsors
  *   logo: transparent PNG/SVG in /images/sponsors/, any colour (the site shows it in white),
  *         or null to show the name in type until a logo file is added
  *   url : optional; adds a "Website" link

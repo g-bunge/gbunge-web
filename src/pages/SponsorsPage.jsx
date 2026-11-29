@@ -12,29 +12,56 @@ import cx from '../lib/cx.js'
 import { url } from '../lib/url.js'
 import { EMAIL } from '../data/site.js'
 
-/*
- * Main sponsors get big 2 × 2 tiles, in the order they're listed: the first in the grid's top-left corner, the
- * second across from it on the diagonal, one row down at the right edge of the 5-column grid, and below it,
- * shifted right, on tablets (stacked on phones).
- */
-const MAIN_SLOTS = ['col-start-1 row-start-1', 'col-start-4 row-start-2 tablet:col-start-2 tablet:row-start-3 mobile:col-start-1']
-const mainSlot = Object.fromEntries(partners.filter((p) => p.main).map((p, k) => [p.name, MAIN_SLOTS[k]]))
-const mainCount = Object.keys(mainSlot).length
+/* Main sponsors get a section of their own, as big tiles; everyone else shares the logo grid below it. */
+const mains = partners.filter((p) => p.main)
+const others = partners.filter((p) => !p.main)
 
 /*
- * Empty cells that complete the partner grid's last row at each column count (5, 3 on tablets, 2 on phones),
- * as the visibility classes each one needs.
+ * Empty cells that complete a grid's last row at each column count, as the visibility classes each one needs.
+ * cols: [desktop, tablet, phone]
  */
-const fillers = (() => {
-  const missing = (cols) => {
-    const cells = partners.length + mainCount * 3
-    return (cols - (cells % cols)) % cols
-  }
-  const [desk, tab, phone] = [missing(5), missing(3), missing(2)]
+const fillersFor = (count, cols) => {
+  const missing = (n) => (n - (count % n)) % n
+  const [desk, tab, phone] = cols.map(missing)
   return Array.from({ length: Math.max(desk, tab, phone) }, (_, k) =>
     cx(k < desk ? 'block' : 'hidden', k < tab ? 'tablet:block' : 'tablet:hidden', k < phone ? 'mobile:block' : 'mobile:hidden'),
   )
-})()
+}
+const mainFillers = fillersFor(mains.length, [3, 3, 1])
+const fillers = fillersFor(others.length, [5, 3, 2])
+
+/* the + in a tile's corner that says the logo opens more */
+const plus =
+  'absolute top-4 right-4 size-3 transition-[rotate] duration-400 ease-out group-hover/logo:rotate-90 mobile:top-3 mobile:right-3 before:absolute before:top-1/2 before:left-0 before:-mt-px before:h-0.5 before:w-full before:bg-fg-muted before:transition-colors before:duration-300 group-hover/logo:before:bg-brand-end after:absolute after:top-1/2 after:left-0 after:-mt-px after:h-0.5 after:w-full after:rotate-90 after:bg-fg-muted after:transition-colors after:duration-300 group-hover/logo:after:bg-brand-end'
+
+/** One logo tile; `main` makes it a big one with a Main Sponsor label. */
+function LogoTile({ partner, main = false, onOpen }) {
+  return (
+    <li className="border-r border-b border-line">
+      <button
+        type="button"
+        className={cx(
+          'group/logo relative grid w-full place-items-center transition-colors duration-300 hover:bg-surface focus-visible:bg-surface',
+          main ? 'aspect-4/3 grid-cols-1 content-center justify-items-center gap-6 p-[10%] mobile:aspect-3/2' : 'aspect-3/2 p-[20%]',
+        )}
+        onClick={onOpen}
+        aria-haspopup="dialog"
+      >
+        <span className={plus} aria-hidden />
+        {partner.logo ? (
+          <img
+            className={cx('object-contain brightness-0 invert opacity-85', main ? 'max-h-36 w-[min(62%,380px)]' : 'size-full')}
+            src={url(partner.logo)}
+            alt={partner.name}
+          />
+        ) : (
+          <span className="font-display text-24 font-bold tracking-tight opacity-85">{partner.name}</span>
+        )}
+        {main && <span className="font-ui text-12 font-semibold tracking-widest text-fg-muted uppercase">Main Sponsor</span>}
+      </button>
+    </li>
+  )
+}
 
 /** /sponsors: current partners, why to sponsor us, and an inquiry form. */
 export default function SponsorsPage() {
@@ -52,52 +79,30 @@ export default function SponsorsPage() {
 
       <main>
         {/*
-          every partner's logo on a hairline grid running the full width of the screen: no outer frame, the
-          rules go edge to edge (the last column's right rule falls just past the screen), and empty cells
-          fill out a short last row so its rule still reaches the edge. A click opens the details window.
+          logos on hairline grids running the full width of the screen: no outer frame, the rules go edge to edge
+          (the last column's right rule falls just past the screen), and empty cells fill out a short last row so
+          its rule still reaches the edge. A click opens the details window.
         */}
         <section className="overflow-hidden pt-20 pb-28 tablet:pt-14">
           <Reveal className="mb-12 px-gutter text-center">
-            <SectionHeading title="26/27 Sponsors" align="center" />
+            <SectionHeading title="Main Sponsors" align="center" />
             <p className="mt-4 t-body break-keep text-fg-body">{copy.partnersLead}</p>
           </Reveal>
+          <Reveal as="ul" className="grid w-[calc(100%+1px)] grid-cols-3 border-t border-line mobile:grid-cols-1">
+            {mains.map((partner) => (
+              <LogoTile key={partner.name} partner={partner} main onOpen={() => setOpen(partners.indexOf(partner))} />
+            ))}
+            {mainFillers.map((show, k) => (
+              <li key={`filler-${k}`} className={cx('border-r border-b border-line', show)} aria-hidden />
+            ))}
+          </Reveal>
+
+          <Reveal className="mt-28 mb-12 px-gutter text-center tablet:mt-20">
+            <SectionHeading title="26/27 Sponsors" align="center" />
+          </Reveal>
           <Reveal as="ul" className="grid w-[calc(100%+1px)] grid-cols-5 border-t border-line tablet:grid-cols-3 mobile:grid-cols-2">
-            {partners.map((partner, i) => (
-              <li
-                key={partner.name}
-                className={cx(
-                  'border-r border-b border-line',
-                  partner.main && cx('col-span-2 row-span-2', mainSlot[partner.name]),
-                )}
-              >
-                <button
-                  type="button"
-                  className={cx(
-                    'group/logo relative grid w-full place-items-center transition-colors duration-300 hover:bg-surface focus-visible:bg-surface',
-                    partner.main ? 'h-full content-center gap-5 p-[8%]' : 'aspect-3/2 p-[20%]',
-                  )}
-                  onClick={() => setOpen(i)}
-                  aria-haspopup="dialog"
-                >
-                  {/* a + in the corner says the logo opens more */}
-                  <span
-                    className="absolute top-4 right-4 size-3 transition-[rotate] duration-400 ease-out group-hover/logo:rotate-90 mobile:top-3 mobile:right-3 before:absolute before:top-1/2 before:left-0 before:-mt-px before:h-0.5 before:w-full before:bg-fg-muted before:transition-colors before:duration-300 group-hover/logo:before:bg-brand-end after:absolute after:top-1/2 after:left-0 after:-mt-px after:h-0.5 after:w-full after:rotate-90 after:bg-fg-muted after:transition-colors after:duration-300 group-hover/logo:after:bg-brand-end"
-                    aria-hidden
-                  />
-                  {partner.logo ? (
-                    <img
-                      className={cx('object-contain brightness-0 invert opacity-85', partner.main ? 'w-[min(58%,440px)]' : 'size-full')}
-                      src={url(partner.logo)}
-                      alt={partner.name}
-                    />
-                  ) : (
-                    <span className="font-display text-24 font-bold tracking-tight opacity-85">
-                      {partner.name}
-                    </span>
-                  )}
-                  {partner.main && <span className="font-ui text-12 font-semibold tracking-widest text-fg-muted uppercase">Main Sponsor</span>}
-                </button>
-              </li>
+            {others.map((partner) => (
+              <LogoTile key={partner.name} partner={partner} onOpen={() => setOpen(partners.indexOf(partner))} />
             ))}
             {fillers.map((show, k) => (
               <li key={`filler-${k}`} className={cx('border-r border-b border-line', show)} aria-hidden />

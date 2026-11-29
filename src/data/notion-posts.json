@@ -1,5 +1,616 @@
 [
   {
+    "slug": "4208200a5f98807fb3aae7b49914692d",
+    "category": "설계",
+    "team": "manufacturing",
+    "author": "동혁",
+    "date": "2026-11-04",
+    "cover": null,
+    "thumb": "/notion/4208200a5f98807fb3aae7b49914692d-1.png",
+    "title": {
+      "ko": " GEF-27 Chassis 설계 기록 (1. 들어가며 & 설계 상위 요구조건)",
+      "en": "GEF-27 Chassis Design Log (1. Introduction & Top-Level Design Requirements)"
+    },
+    "excerpt": {
+      "ko": "글에 소질이 진짜 없는 것 같습니다 ㅜ",
+      "en": "I may not be cut out for writing :("
+    },
+    "body": {
+      "ko": [
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "글에 소질이 진짜 없는 것 같습니다 ㅜ"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "안녕하세요. 눈떠보니 복학생으로 첫 시험이 끝났습니다. 이젠 간단한 더하기 빼기도 틀려서 사소한 계산이라도 계산기가 없으면 못사는 몸이 되어버렸습니다. 삼각함수 합성, 라플라스는 진짜 1도 기억안나서 혼줄좀 났습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "이번 글부터는 제가 7월 말부터 11월 초까지 섀시를 설계한 과정에 대해서 흐름을 남겨보겠습니다. 기초 접근은 다음과 같습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "섀시는 결국 기구학적인 움직임인데, 측면뷰와 정면뷰를 Coupling해서 생각하려면 링크적인 움직임을 코드로 구현해야겠다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "링크들로 구속되어있는 특징상, 하중조건까지도 자코비안 변환 등을 통해 한꺼번에 하중조건을 계산할 수 있겠다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "본문 이미지 1"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4208200a5f98807fb3aae7b49914692d-1.png",
+          "caption": [
+            {
+              "text": "본문 이미지 1"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "26년도 BAJA 차량 설계보고서 발췌"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "24년부터 꾸준히 차량을 만들때, 이 기구학적인 궤적을 그리면서 설계를 진행했습니다. 당시 제가 한건 아니고, 강지원 (현 서울대 석사 과정) 친구가 차량을 설계할때 도입했던 방법입니다. 요즘은 GPT가 이런 기구학적인 계산은 원채 잘하기 때문에, 섀시에 적용되는 차량동역학 공식 및 모델과 파라미터들의 종속성을 잘 이해하고 적용해보자고 생각하게 되었습니다."
+            }
+          ]
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "ol",
+          "items": [
+            [
+              {
+                "text": "Onshape의 장점을 활용하자."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "24년에는 CATIA6의 3D Experience를 활용하여 설계를 진행했고, 25년부터 Onshape을 메인 툴로 후배들이 차량을 설계했습니다. 사실 근본없는 툴이라 생각해서 조금 베타적이었지만, 클라우드의 접근성과 캐드를 OS나 컴퓨터 사양가리지 않고 설계할 수 있다는점으로 저도 작년부터 Onshape을 사용했습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "다만, 이놈이 사용하다보니 꽤나 좋은 장점을 가지고 있었습니다. Git처럼 설계를 진행할 수 있습니다. Branch 기능을 활용하기도 하고, 설계 이력이 남는 점이 유용해보였습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "현재는 8월쯤부터 Onshape에 Student Formula용 워크스페이스를 따로 공급받아 ’gbunge.onshape.com’으로 팀원들이 한 설계창에서 동시다발적으로 설계를 진행하고 있습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "본문 이미지 2"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4208200a5f98807fb3aae7b49914692d-2.png",
+          "caption": [
+            {
+              "text": "본문 이미지 2"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "브랜치 창 예시. 현재 5명 이상이 활발하게 작업중"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "단점도 뚜렷합니다. 카티아와 비교했을 때, 파이프의 Sweep에서 노칭이 되지 않거나, Human Builder 기능이 없거나, Wiring Harness 기능도 존재하지 않습니다. 다만, 이 기능들은 Feature script라는 기능을 통해 직접 코딩으로 툴을 설계해 쓸수도 있고, 타인이 제작한 스크립트를 가져와 사용할 수도 있습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "저는, 파이프 두께에 맞는 접선 스케치를 그려주는 기능과. 위시본 브라켓을 일일이 만들지 않더라도 몇가지를 선택하면 브라켓을 만들어주는 기능. csv 파일을 가지고 (x,y,z)를 찍어주는 기능을 GPT를 활용하여 만들어 설계의 능률을 올려서 설계를 진행했습니다."
+            }
+          ]
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "본문 이미지 3"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4208200a5f98807fb3aae7b49914692d-3.png",
+          "caption": [
+            {
+              "text": "본문 이미지 3"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "본문 이미지 4"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4208200a5f98807fb3aae7b49914692d-4.png",
+          "caption": [
+            {
+              "text": "본문 이미지 4"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "군대에서 레이싱카 디자인을 보면서 Anti Geometry, 정면도, 측면도 등 거동에 종속되어있는 요소들을 공부해보고 정리했던 경험이 해당 섀시 설계를 할때 많이 용이했습니다."
+            }
+          ]
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "제가 섀시를 설계할때 생각했던 철학은 다음과 같습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "무게절감 240kg 이내 목표"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "패키징 단위로 분리가 가능한 설계 (분해 및 조립의 종속성 지양)"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "검차 과정이 고려된 설계"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "리뷰 기반의 설계"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "10인치 타이어 특성상 TTC 데이터가 제공하는 영역에서도 주행하게 됩니다. 이는 무게가 200kg 이상이라면 필연적으로 겪는 문제입니다. 즉, 무게 절감 = 차량 성능이 타이어 관점에서만 보더라도 너무 크기 때문에, 초기팀이지만 240kg 이내가 되도록 신경을 쓰고자 노력을 했습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "호서대 차량을 보면, 라디에이터가 최후미에 위치해있습니다. 해당 부분의 정비용이성에 대해 여쭤보니, 실제 차량을 제작하고 나서는 DT 쪽에 큰 작업을 진행할 일이 없다고 합니다. 해당 라디에이터를 분해해야하는 시기는 비를 맞고 난뒤나, 도색 등의 큰 이벤트를 위해 애초에 타 파트의 작업이 병렬적으로 진행되는 경우라고 합니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "저희는 초기팀이기에 이런 종속성 있는 설계를 지양하고자 했습니다. 패키징 단위로 분리가 되어야지 정비성이나 문제가 발생했을 때 대응하기 편하겠다 판단했습니다. 때문에, DT 쪽은 편심 마운트를 활용한 모터까지의 일체형 구조. 인클로저는 통합형으로 구성하는 등 최대한 패키징화 하여 담당자에게 분업하는 방식으로 설계를 진행했습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "검차과정이 고려된 설계는, 경희대 권강민 팀장님과 나눈 대화에서 영향을 많이 받았습니다. 성심성의것 테스트위크부터 본대회까지 답변해주신 점 정말 감사드리며, 금년 수상 정말 축하드립니다 ㅎㅎ"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "검차는 주로 Inspection Sheet에 있는 순으로 진행되고, 입차시 준비하는 사항이나 혹은 분해 및 조립에 대한 과정까지 고려해서 설계를 진행하려고 노력했습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "리뷰 기반의 설계는 설계자 (팀장, PM)이 놓친 내용이 있는지 점검하는 차원에서와, 책임을 분산하는 차원에서 꼭 필요한 과정입니다. 9개월 뒤에는 프로젝트가 끝나있을 것입니다. 다만, 해당 시기가 돼서 지금의 시기를 질책하고 팀장이나 팀원에게 원망을 품어봐야 달라지는 것은 없습니다. 저는 프로젝트를 성공 시키려고 있는 위치이기에, 사람을 믿지 않고 시스템을 믿습니다. 시스템에서는 모두가 리스크를 공유하고 책임을 가져야합니다. 그래야만, 상황이 급박해서 놓치더라도 팀원이 잡아줄 수 있고 팀장들만 고민하는 것이 아닌 팀 전체가 함께 고민하고 성장할 수 있기 때문입니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "사실 저는 이 팀을 성장시키고 존속시키는 것 또한 프로젝트 성공의 일부라고 생각합니다. 한해 승화해서 재가 되고 없어지는 것이 아닌 진정한 Student Formula 팀으로 성장시키고 싶습니다."
+            }
+          ]
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "테스트위크나 본 대회장에서 각팀의 섀시 설계자들에게 경험과 설계의도를 대화 나눌때 굉장히 재미있었고, 해당 내용들이 포함된 구체적인 V1~V55까지의 고민 과정을 다음글부터 자세히 다뤄보겠습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "환절기에 감기들 조심하시고 모두들 화이팅입니다!"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "I may not be cut out for writing :("
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Hello. Before I knew it, my first exam as a returning student was over. I’ve even become the kind of person who gets simple addition and subtraction wrong and can’t get by without a calculator for even the smallest calculation. I struggled badly with combining trigonometric functions and Laplace transforms—I couldn’t remember a thing."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Starting with this post, I’ll walk through how I designed the chassis from late July through early November. My basic approach was:"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "The chassis is ultimately about kinematic motion. To think about the side and front views together, I needed to implement the motion of the links in code."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Since the links constrain one another, I thought I could calculate the load conditions all at once as well, using Jacobian transformations and similar methods."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4208200a5f98807fb3aae7b49914692d-en-1.png",
+          "caption": [
+            {
+              "text": "Image 1"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Excerpt from the 2026 BAJA vehicle design report"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Since 2024, we’ve designed our cars by plotting these kinematic paths. I wasn’t the one who introduced the method at the time; it was my friend Ji-won Kang (now a master’s student at Seoul National University), who brought it into the vehicle design process. These days, GPT is very good at this kind of kinematic calculation, so I decided to try to understand and apply the vehicle-dynamics equations and models used in chassis design, along with how their parameters depend on one another."
+            }
+          ]
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "ol",
+          "items": [
+            [
+              {
+                "text": "Let’s make the most of Onshape"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "In 2024, we designed the car using CATIA 3DEXPERIENCE. From 2025, our juniors used Onshape as their main tool. I’d thought of it as a rather unorthodox tool, so I was initially skeptical. But after using it, I found that it has some genuinely useful advantages: you can work on a design much like you would with Git. Branching is available, and the design history is preserved."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Since around August, our team members have been working simultaneously in one shared design workspace at ‘"
+            },
+            {
+              "text": "gbunge.onshape.com",
+              "href": "http://gbunge.onshape.com/"
+            },
+            {
+              "text": "’, which we received as a dedicated Student Formula workspace."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4208200a5f98807fb3aae7b49914692d-en-2.png",
+          "caption": [
+            {
+              "text": "Image 2"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "An example of the branch view. More than five people are actively working here."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "It has clear drawbacks, too. Compared with CATIA, Onshape can’t notch pipes during a sweep, and it doesn’t have Human Builder or Wiring Harness features. However, with FeatureScript, you can code your own tools—or use scripts made by other people."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "I used GPT to create tools that improved our design workflow: one that draws tangent sketches sized to the pipe thickness, one that generates wishbone brackets after you select a few parameters, and one that plots (x, y, z) points from a CSV file."
+            }
+          ]
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "img",
+          "src": "/notion/4208200a5f98807fb3aae7b49914692d-en-3.png",
+          "caption": [
+            {
+              "text": "Image 3"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4208200a5f98807fb3aae7b49914692d-en-4.png",
+          "caption": [
+            {
+              "text": "Image 4"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "What I learned in the military—studying and organizing ideas like anti-geometry, front and side views, and other elements tied to vehicle behavior while looking at race-car designs—proved very useful when I designed this chassis."
+            }
+          ]
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Here are the principles I had in mind while designing the chassis:"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "Target a weight of no more than 240 kg"
+              }
+            ],
+            [
+              {
+                "text": "Make the design separable into package-level modules (avoid dependencies during disassembly and reassembly)"
+              }
+            ],
+            [
+              {
+                "text": "Design with technical inspection in mind"
+              }
+            ],
+            [
+              {
+                "text": "Design through reviews"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "With 10-inch tires, the car will inevitably operate in the range covered by the TTC data. This is an unavoidable issue when the vehicle weighs more than 200 kg. In other words, reducing weight matters enormously—even from the perspective of the tires alone—so although we’re a new team, I worked hard to keep the car under 240 kg."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Hoseo University’s car has its radiator at the very rear. When I asked about serviceability, I was told that after the car is built, there usually isn’t much major work to do on the DT side. The radiator tends to need removal after exposure to rain or for a major event such as painting—situations where work on other parts is already happening in parallel."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Since we’re a new team, I wanted to avoid designs with that kind of dependency. I figured that dividing the car into package-level modules would make maintenance and troubleshooting easier. So we designed the DT as an integrated package extending to the motor and using an eccentric mount, and made the enclosure a single integrated unit. As much as possible, we packaged the design so that work could be divided among the people responsible for each module."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "My approach to designing with technical inspection in mind was strongly influenced by conversations with team leader Kang-min Kwon of Kyung Hee University. I’m truly grateful for the thoughtful answers he gave me from Test Week through the main competition, and congratulations on this year’s awards! :)"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Technical inspection generally follows the order in the Inspection Sheet. I tried to account for the whole process in the design—from what we need to prepare when we arrive to how parts will be disassembled and reassembled."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Review-based design is essential both for checking whether the designer (the team lead or PM) has missed anything and for sharing responsibility. In nine months, this project will be over. But once we get there, criticizing ourselves for this moment—or blaming the team lead or team members—won’t change anything. I’m in this role to make the project succeed, so I put my trust in the system rather than in any one person. In that system, everyone shares the risks and takes responsibility. That way, when things get hectic and someone misses something, a teammate can catch it. The whole team can think through the challenges and grow together, instead of leaving the team leads to worry about everything on their own."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "I also believe that helping this team grow and continue is part of the project’s success. I want us to become a true Student Formula team—not one that burns for a year, turns to ash, and disappears."
+            }
+          ]
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "I really enjoyed talking with chassis designers from other teams during Test Week and at the main competition, hearing about their experiences and the reasoning behind their designs. In the next posts, I’ll go into detail about the decisions and iterations—from V1 to V55—that shaped this chassis."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Take care and don’t catch a cold in this change of seasons. Good luck, everyone!"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     "slug": "3e68200a5f9880c8a1d7c155b002ec07",
     "category": "이야기",
     "team": "PM",
