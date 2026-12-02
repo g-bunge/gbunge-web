@@ -1,5 +1,1369 @@
 [
   {
+    "slug": "4288200a5f9880558671d960d7a724a1",
+    "category": "이야기",
+    "team": "Etc",
+    "author": "KimDohyun",
+    "date": "2026-11-30",
+    "cover": null,
+    "thumb": "https://cafeptthumb-phinf.pstatic.net/MjAyNjExMzBfNzkg/MDAxNzk1OTczNzc2OTQx.Yoq5_Z77gqOOcWrQfHiH8MXK1gt05-hi5XAVwQgDPj4g.UkElZoIckAhsGAnii_NYDZY8cJWyN3qD7qiiYFo2Azcg.PNG/SE-76358530-c40e-4121-a06b-129d0a178ce2.png?type=w1600",
+    "title": {
+      "ko": "GBungE의 Synology DS925+ 도입과 Mattermost 활용기",
+      "en": "How GBungE Adopted a Synology DS925+ and Uses Mattermost"
+    },
+    "excerpt": {
+      "ko": "※ 이 글은 Synology(시놀로지)로부터 NAS 제품을 지원받아 작성했습니다.",
+      "en": "※ This article was written with NAS equipment provided by Synology."
+    },
+    "body": {
+      "ko": [
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "※ 이 글은 Synology(시놀로지)로부터 NAS 제품을 지원받아 작성했습니다."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "1. 서론",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "GIST에서 자작자동차를 만드는 동아리 GBungE에는 현재 50명이 넘는 부원이 활동하고 있습니다. 팀도 BAJA, Formula, 자율주행 세 개로 나뉩니다. 다루는 차도 다르고 프로젝트 성격도 제각각이지만, 설계와 제작을 거치며 어마어마한 파일이 쏟아져 나온다는 점만큼은 세 팀 모두 똑같습니다. CAD 모델링, 구조 해석 결과, 제작 도면, 부품 리스트, 회의록까지 쌓아둔 기존 프로젝트 데이터만 어느덧 100GB를 훌쩍 넘겼습니다."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "https://cafeptthumb-phinf.pstatic.net/MjAyNjExMzBfNzkg/MDAxNzk1OTczNzc2OTQx.Yoq5_Z77gqOOcWrQfHiH8MXK1gt05-hi5XAVwQgDPj4g.UkElZoIckAhsGAnii_NYDZY8cJWyN3qD7qiiYFo2Azcg.PNG/SE-76358530-c40e-4121-a06b-129d0a178ce2.png?type=w1600",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "3개로 나뉜 팀 메신저 관리창"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "대회가 끝났다고 이전 자료를 버릴 수는 없습니다. 다음 차를 설계할 때 전 기수의 CAD 파일과 해석 데이터, 제작하면서 남긴 자잘한 기록을 다시 꺼내 보는 일이 잦기 때문입니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "문제는 인원이 늘고 팀이 세 개로 나뉘면서부터였습니다. Baja 한 대회만 출전했을 때는 고려하지 않아도 되었지만, 누가 어떤 파일을 볼 수 있고 어디까지 수정해도 되는지 기준이 없다 보니 파일 관리가 슬슬 한계에 다다랐습니다. 팀끼리 같이 참고할 자료, 담당자가 한창 수정 중인 파일, 건드리지 않고 그대로 보존해야 할 옛날 기록을 구분해 둘 중앙 저장소가 절실했습니다. 지금 활동하는 부원도 편하게 쓰고, 내년에 들어올 후배들도 자료 찾느라 헤매지 않을 환경을 만들 필요가 있었습니다."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzMwIiBoZWlnaHQ9IjgzMiIgdmlld0JveD0iMCAwIDEzMzAgODMyIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkNGQ0ZDIi8+PC9zdmc+",
+          "caption": []
+        },
+        {
+          "type": "img",
+          "src": "https://blogfiles.pstatic.net/MjAyNjExMzBfMTQ0/MDAxNzk2MDM1OTk4NzUx.pQIOW-KPEoTIzBCaGV5p9K-SqCnfl8yMyLJcBZQhwwYg.T4XqXOvQa2TiSDaQ8ZlbBTXYBS9UH5Zx8bUBWXC7tZog.PNG/image.png?type=w1",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "관리가 안된 공유드라이브"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTI0IiBoZWlnaHQ9IjgyOSIgdmlld0JveD0iMCAwIDE1MjQgODI5Ij48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkNGQ0ZDIi8+PC9zdmc+",
+          "caption": []
+        },
+        {
+          "type": "img",
+          "src": "https://blogfiles.pstatic.net/MjAyNjExMzBfMTg1/MDAxNzk2MDM2MDczNTY0.uS8ZcUl4nXXBXsnWiopLawARV66WAzO-_K0LA1_DtjAg.nLb10eXBlZwN3uJxRQ08RJx66E23fND-vKbxA1yUJvEg.PNG/image.png?type=w1",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "바하 차에 설치한 고프로로 촬영한 방대한 양의 영상자료"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "그러던 중 감사하게도 Synology(시놀로지)로부터 4베이 NAS인 DiskStation DS925+와 4TB HDD 2개를 지원받게 되었습니다. 이 글에서는 DS925+를 동아리방에 들인 뒤, 흩어져 있던 자료와 운영 기준을 어떻게 정리해 나가고 있는지 그 과정을 기록해 보려 합니다."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "2. 장비 사양과 최초 세팅",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "이번에 지원받은 장비는 Synology DiskStation DS925+ 본체와 NAS용 4TB HDD(HAT3300-4T) 2개입니다."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMjUwIiBoZWlnaHQ9IjE3NjIiIHZpZXdCb3g9IjAgMCAyMjUwIDE3NjIiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNGQ0ZDRkMiLz48L3N2Zz4=",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "지원받은 DS925+와 DSM 화면. 저장 공간을 잡으면서 사용자와 공유 폴더, 접근 권한을 함께 정리하고 있다."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "주요 사양",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "하드웨어 조립은 생각보다 훨씬 간단했습니다. 3.5인치 드라이브(HAT3300-4T)를 장착할 때 드라이버를 꺼내 일일이 나사를 조일 필요 없이, 전면에서 드라이브 트레이를 빼낸 뒤 양옆의 고정 패널을 떼고 디스크를 얹어 다시 딸깍 끼워 맞추면 결합이 끝납니다. 이렇게 조립한 트레이를 본체 빈 베이에 끝까지 밀어 넣고 잠그기만 하면 장착 완료입니다. 4베이 중 두 개 베이에 4TB HDD를 장착해 두었고, 전원이 켜진 상태에서도 트레이를 슬롯에 맞춰 밀어 넣기만 하면 바로 인식되어 세팅 부담이 적었습니다."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "https://blogfiles.pstatic.net/MjAyNjExMzBfOTcg/MDAxNzk2MDM2MjEzNjE4.HVK2zdpn0YCpwIy23qxD1sDcG0gpDmKQN-m7EZEdzdYg.7MlOiF4omwTqECgT9cYFgzoDYJumGnYKvrj30cw6Qygg.PNG/image_(6).png?type=w1",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "트레이에 끼우고 밀어넣기만 하면 되는 편리한 조립"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "반면 초기 네트워크 세팅에서는 학내망 환경 때문에 살짝 애를 먹었습니다. 당시 쓰던 망에서는 외부에서 NAS로 들어오는 접속이 막혀 있어, 일반적인 경로로는 초기 설정 화면에 진입하기가 어려웠습니다. 결국 설정용 PC와 NAS를 랜선으로 일대일 직결해서 기본 세팅을 끝냈습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "인바운드 차단 때문에 정신없이 작업하느라 직결 과정 스크린샷은 따로 못 남겨둔 게 조금 아쉽습니다. 기본 설정을 마친 뒤에는 DSM에서 저장소와 공유 폴더, 계정·그룹 권한을 잡았고, 학내 보안 절차에 맞춰 정식 접속 환경도 준비하고 있습니다. 이번에 겪은 세팅 과정은 문서로 남겨둬서 다음 운영 담당자가 똑같이 삽질하지 않도록 할 생각입니다."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "3. 스토리지 구성 (DSM과 SHR)",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "NAS를 세팅하면서 가장 신경 쓴 부분은 데이터 안정성입니다. 이번에 4TB 디스크 2개를 장착했으니 단순 합산은 8TB지만, 용량을 8TB로 전부 쓰는 대신 시놀로지의 자동 RAID 기술인 SHR(Synology Hybrid RAID)을 선택해 두 번째 드라이브를 추가하는 중입니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "이번 드라이브 추가 작업은 용량을 불리는 작업이 아니라, 하드디스크 하나가 갑자기 뻗더라도 데이터를 지킬 수 있도록 중복 보호(이중화)를 거는 과정입니다. 추가와 동기화가 끝나면 실제 사용 가능한 용량은 약 4TB(시스템 영역과 파일시스템에 따라 소폭 감소)가 되며, 물리적으로 나뉜 두 디스크를 하나의 저장 공간처럼 쓰면서 디스크 1개 고장에 대비할 수 있습니다."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDIwIiBoZWlnaHQ9Ijg4MCIgdmlld0JveD0iMCAwIDI0MjAgODgwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkNGQ0ZDIi8+PC9zdmc+",
+          "caption": []
+        },
+        {
+          "type": "img",
+          "src": "https://blogfiles.pstatic.net/MjAyNjExMzBfMjcz/MDAxNzk2MDM2Mjk5OTg1.HSKCAkhAQr2ffL1w0qAhvD7w2-_4NRp2pxpKafDVXLEg.CaENLljEixR-JvdDrr8KHmzoF9RRljgn3K6xkULIaw8g.PNG/image_(7).png?type=w1",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "물리적으로 하드디스크가 어느 트레이에 꽂혀 있든 DSM에서 저장소 풀과 볼륨을 묶어두면, 일반 부원들은 그저 정해진 공유 폴더에 들어가 작업하면 됩니다. 관리하는 입장에서도 저장소 관리자 화면에서 드라이브 상태와 동기화 진행률을 바로 확인할 수 있어 편합니다. 학생 동아리는 매년 서버 관리자가 바뀌고 실력이나 경험도 제각각인데, 이렇게 상태가 한눈에 들어오는 UI가 운영을 인수인계할 때 확실히 유리합니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "파일 탐색용 File Station, 권한을 관리하는 사용자·그룹 설정, 디스크 상태를 보는 저장소 관리자가 전부 DSM 웹 화면 안에 통합되어 있다는 점도 마음에 들었습니다. 현재 4베이 중 2칸은 비워둔 상태인데, 추후 데이터가 더 쌓이면 필요 용량과 디스크 호환성, 데이터 보호 방식을 따져보고 확장을 결정할 계획입니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "기능 설명 참고: "
+            },
+            {
+              "text": "Synology 볼륨 만들기",
+              "href": "https://kb.synology.com/ko-kr/DSM/help/DSM/StorageManager/volume_create_volume"
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "Synology SHR 안내",
+              "href": "https://kb.synology.com/ko-kr/DSM/tutorial/Which_models_have_limited_support_for_Synology_Hybrid_RAID_SHR"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "4. 공유 폴더와 역할별 권한 관리",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "우선 NAS 안에 설계파일, 스터디자료, 회의록 등 자료 성격에 맞춰 공유 폴더의 큰 틀을 잡았습니다. 팀·연도·프로젝트별 세부 분류는 실제 파일을 옮기면서 부원들과 함께 다듬어 갈 예정입니다."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTUwIiBoZWlnaHQ9IjYxMiIgdmlld0JveD0iMCAwIDExNTAgNjEyIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkNGQ0ZDIi8+PC9zdmc+",
+          "caption": []
+        },
+        {
+          "type": "img",
+          "src": "https://blogfiles.pstatic.net/MjAyNjExMzBfNzkg/MDAxNzk2MDM2NTk5MzAw.kb5mh0ECWrK5IX8JKi41plbkb2kHgfXGhXxibMyv46Mg.Cu1uTyzygs7tY_L0waT02sdfBnmlS9F3OdOBQs5H10gg.JPEG/clipboard.jpeg?type=w1",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "DSM 제어판의 공유 폴더 관리 화면. 자료 성격에 따라 큰 폴더부터 구분했다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "50명이 넘는 인원이 한 서버를 쓰다 보니 권한 분리가 필수였습니다. 담당자가 한창 작업 중인 도면을 누군가 실수로 덮어쓰거나, 보존해야 할 이전 기수 파일을 지워버리면 곤란하기 때문입니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "그래서 DSM에 junior_users, senior_users, core_users 세 그룹을 만들고, 역할에 따라 폴더별 읽기 전용 / 읽기·쓰기 권한을 나눴습니다. 신입 부원이 참고할 자료, 프로젝트 담당자가 수정할 자료, 팀장과 운영진이 관리할 자료를 계층별로 분리해 둔 셈입니다."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjUyIiBoZWlnaHQ9IjM1MiIgdmlld0JveD0iMCAwIDEyNTIgMzUyIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkNGQ0ZDIi8+PC9zdmc+",
+          "caption": []
+        },
+        {
+          "type": "img",
+          "src": "https://blogfiles.pstatic.net/MjAyNjExMzBfODkg/MDAxNzk2MDM2NjY3MzM2.k0riGBVW0MOGVzLH0IT3jRunH99z_Wq59DMijg-VItEg.WZPiAwHRk7rgUtgFvCMWyXBq_Yn_ccEjtaSjWxfxeA0g.PNG/image.png?type=w1",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "DSM 사용자 및 그룹 관리 화면. 자료 용도와 부원 역할을 기준으로 접근 범위를 설정했다."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NzAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNzcwIDQwMCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0ZDRkNGQyIvPjwvc3ZnPg==",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "왼쪽은 junior_users, 오른쪽은 core_users의 폴더 권한 설정 예시. 설계파일과 회의록의 수정 권한을 역할에 따라 다르게 줬다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "그룹 단위로 권한을 묶어두니 확실히 관리가 수월합니다. 새 부원이 들어오면 계정 만들어서 맞는 그룹에 넣기만 하면 되고, 활동을 마친 부원의 권한을 회수하거나 변경하는 작업도 동아리 운영 절차에 맞춰 깔끔하게 처리할 수 있습니다."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "5. 학내망 보안 세팅",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "GIST 학내망에 물려 공용 서버를 돌리는 만큼, 편하게 쓰는 것만큼이나 학교 보안 기준을 맞추는 일이 중요했습니다. 외부 접속 환경을 열기 전에 GIST 정보보안팀의 안내를 받아 계정 정책, 접근 권한, 방화벽 설정을 점검했고, 외부 접속용 공인 IP 매핑과 필요한 서비스 포트 개방도 정식으로 신청해 승인을 받았습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "이 과정에서 DSM에 기본 탑재된 보안 기능들이 꽤 쏠쏠했습니다. 별도 보안 솔루션을 붙이지 않아도 웹 관리 화면에서 필요한 정책을 대부분 적용할 수 있었기 때문입니다. 현재 적용해 둔 설정은 다음과 같습니다."
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "계정 및 접근 제어:",
+                "bold": true
+              },
+              {
+                "text": " 역할별 폴더 권한 분리, 패스워드 정책 적용, 관리자 계정 "
+              },
+              {
+                "text": "2단계 인증(2FA)",
+                "bold": true
+              },
+              {
+                "text": ", 자동 차단 및 계정 보호 활성화"
+              }
+            ],
+            [
+              {
+                "text": "방화벽:",
+                "bold": true
+              },
+              {
+                "text": " 필요한 접근만 열어두는 화이트리스트 원칙 적용 (학내 승인 범위에 맞춰 허용 포트 점검)"
+              }
+            ],
+            [
+              {
+                "text": "로그 및 상시 점검:",
+                "bold": true
+              },
+              {
+                "text": " SMB 파일 작업 로그 기록 및 보관, 백신 예약 검사 설정, "
+              },
+              {
+                "text": "로그 센터",
+                "bold": true
+              },
+              {
+                "text": "와 "
+              },
+              {
+                "text": "보안 어드바이저",
+                "bold": true
+              },
+              {
+                "text": "를 통한 상태 확인"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzg5IiBoZWlnaHQ9IjkyNCIgdmlld0JveD0iMCAwIDEzODkgOTI0Ij48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkNGQ0ZDIi8+PC9zdmc+",
+          "caption": []
+        },
+        {
+          "type": "img",
+          "src": "https://blogfiles.pstatic.net/MjAyNjExMzBfMjQ5/MDAxNzk2MDM2NzU5NDI0.LGFBvBId4Ux6czFZlBpimvrfv5VGV1Bc3fyjxemkrYcg.edYJrAtGjG2eoENgoqTq52so3fFfiuvwQ2l0v9rvdV4g.PNG/image_(8).png?type=w1",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "2FA 인증을 켜둔 화면"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "승인받은 항목과 실제 연결 상태는 구분해서 점검하고 있으며, DSM·패키지 업데이트나 로그 확인 같은 주기적인 관리 방법도 기록으로 남겨 담당자가 바뀌어도 같은 보안 수준을 유지하려 합니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "기능 설명 참고: Synology NAS 보안 강화 안내 · DSM 보안·로그 기술 규격"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "6. 기존 협업 도구(Mattermost)와의 역할 분담",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "파일 저장소를 정리하면서 자연스럽게 메신저와의 연계도 고민하게 되었습니다. 사실 저희 동아리는 시놀로지 NAS를 받기 전부터 직접 굴리던 Ubuntu 서버에 Mattermost를 올려 팀 메신저로 쓰고 있었습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "NAS 도입 이전부터 Mattermost를 운영하던 자체 Ubuntu 서버."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "직접 서버를 관리하다 보니 크고 작은 트러블이 끊이지 않았습니다. 가끔 접속이 끊기거나 설정을 만지다 응답이 한없이 느려졌고, 사진이나 파일이 안 올라가는 날도 있었습니다. 그럴 때마다 부원들이 카카오톡 단톡방으로 돌아와 \"매터모스트 터졌어\"를 외치곤 했습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "접속 장애와 응답 지연으로 불편을 겪었던 당시 대화 기록들."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "그래도 업무 공지와 프로젝트 논의는 담당 채널에서, 가벼운 잡담은 Random 채널에서 깔끔하게 나눌 수 있어 여전히 Mattermost를 메인 협업 도구로 쓰고 있습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "업무 논의와 일상 소통에 활용 중인 Mattermost 화면."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "앞으로 지향하는 작업 흐름은 단순합니다. 실제 파일과 최종 결과물은 NAS에 모으고, 그 파일을 두고 나눈 논의와 결정 과정은 Mattermost에 남기는 것입니다. 메신저의 대화와 NAS의 실제 파일이 서로 끊어지지 않도록 연결하는 것이 목표입니다."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "7. 실무 적용 계획: 설계 이력, 첫 Formula 검차, 아카이브",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "1) 파일과 수정 맥락을 같이 남기기"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "예를 들어 제작 도중 브래킷 체결홀 위치를 바꿔야 하는 상황을 가정해 보겠습니다. 파일만 덮어써 두면 나중에 다른 부원이 열어봤을 때 \"이 구멍을 도대체 왜 옮겼지?\" 하고 맥락을 놓치기 쉽습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "앞으로는 Mattermost에 간섭이 생긴 부위 사진과 수정 사유를 올려 담당자끼리 검토하고, 수정된 CAD와 도면은 NAS 프로젝트 폴더에 저장한 뒤 Mattermost 스레드에 해당 파일 경로와 버전을 남겨두려 합니다. 아직은 정착시켜 나가는 단계라 처음부터 복잡한 규칙을 강제하기보다, 자주 쓰는 파일부터 적용하면서 세 팀의 작업 스타일에 맞게 기준을 보완할 계획입니다."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "https://cafeptthumb-phinf.pstatic.net/MjAyNjExMzBfMjc3/MDAxNzk1OTczMDYzNTM0.pQH-zINc1PziNleQ9lDeybGFG9XSLcV9MjnVMcZOYf4g.jrqxehIOQGkRLRD7jtlVY6l2HPMefPsLXoc3EOJMPOcg.PNG/SE-d4f8daac-2a3a-4830-b25a-9fc4a1bd103e.png?type=w1600",
+          "caption": []
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDY4IiBoZWlnaHQ9IjI2OSIgdmlld0JveD0iMCAwIDE0NjggMjY5Ij48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkNGQ0ZDIi8+PC9zdmc+",
+          "caption": []
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "2) 첫 Formula 검차 준비 공간"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "올해 새롭게 도전하는 Formula의 검차 준비에도 NAS를 적극 활용할 생각입니다. 처음 겪는 과정인 만큼 자료 누락을 줄이는 게 급선무입니다. 대회 규정, 준비 체크리스트, 제출 도면과 계산 근거, 운영위원회 질의·답변 기록 등을 항목별로 모아두고 부원 모두가 최신 문서를 보며 크로스체크할 수 있게 구성하려 합니다. 올해 정리해 둔 기록과 보완 사항이 내년 Formula 담당자에게 좋은 참고 자료가 되어줄 것입니다."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "3) 연도별 프로젝트 아카이브"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "학생 동아리는 매년 사람이 바뀝니다. 과거 활동 자료가 부원들 개인 노트북과 함께 사라지지 않도록 NAS에 아카이브를 모으기 시작했습니다. 현재 File Station의 Archive 폴더에 이전 차량 제작 자료와 연구노트를 정리해 두었고, 앞으로 연도별로 차근차근 채워 넣을 예정입니다. 최종 CAD뿐 아니라 그 형상을 선택한 이유와 제작 중 겪은 시행착오까지 남아 있다면, BAJA·Formula·자율주행 세 팀 모두에게 큰 도움이 될 것입니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "File Station의 Archive/2022 폴더에 과거 활동 자료를 정리하기 시작한 모습."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDEwIiBoZWlnaHQ9IjU2NiIgdmlld0JveD0iMCAwIDEwMTAgNTY2Ij48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkNGQ0ZDIi8+PC9zdmc+",
+          "caption": []
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "8. 마무리하며",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "현재는 공유 폴더와 계정·그룹 권한, 학내 보안 세팅까지 자료 관리의 기본 틀을 잡아둔 상태입니다. 앞으로 해야 할 일도 분명합니다."
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "흩어져 있는 기존 프로젝트 자료 정리 및 NAS 이관"
+              }
+            ],
+            [
+              {
+                "text": "세 팀의 실제 작업 패턴에 맞춰 폴더 구조와 권한 세부 보완"
+              }
+            ],
+            [
+              {
+                "text": "RAID 이중화와 별개로 백업 대상·주기·복원 테스트 절차 마련"
+              }
+            ],
+            [
+              {
+                "text": "외부 접속 안정성 및 Mattermost 연계 방식 검증"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "실제 대용량 CAD 파일을 여러 부원이 동시에 올리고 내릴 때의 속도나 체감 편의성은 본격적으로 실전에 투입해 본 뒤 이어서 공유할 예정입니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "부원들이 밤새워 쌓은 설계와 제작 경험이 흩어지지 않고 동아리의 기록으로 남아 다음 프로젝트로 이어지길 바랍니다. 지원받은 DS925+와 DSM 환경을 바탕으로, GBungE가 조금 더 체계적으로 차를 만들고 성장할 수 있도록 잘 운영해 나가겠습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "학생 동아리의 활동과 새로운 작업 환경 구축을 지원해 주신 "
+            },
+            {
+              "text": "Synology(시놀로지) ",
+              "bold": true
+            },
+            {
+              "text": "측에 감사의 말씀을 전합니다."
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "※ This article was written with NAS equipment provided by Synology."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "1. Introduction",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "GBungE, a student-built car club at GIST, currently has more than 50 members. The club is divided into three teams: BAJA, Formula, and Autonomous Driving. The cars and projects differ, but all three teams share one thing: they generate an enormous number of files through design and fabrication. The data from past projects alone—including CAD models, structural analysis results, manufacturing drawings, parts lists, and meeting minutes—has already grown to well over 100 GB."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "https://cafeptthumb-phinf.pstatic.net/MjAyNjExMzBfNzkg/MDAxNzk1OTczNzc2OTQx.Yoq5_Z77gqOOcWrQfHiH8MXK1gt05-hi5XAVwQgDPj4g.UkElZoIckAhsGAnii_NYDZY8cJWyN3qD7qiiYFo2Azcg.PNG/SE-76358530-c40e-4121-a06b-129d0a178ce2.png?type=w1600",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "The chat management window for the three teams"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We cannot simply discard old materials when a competition ends. When designing the next car, we often revisit previous members' CAD files, analysis data, and small notes left during fabrication."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "The challenge began when the club grew and split into three teams. When we competed in only one Baja event, we did not have to think about this as much. But without clear rules about who could view which files and what could be edited, file management was reaching its limits. We urgently needed a central repository that could distinguish materials shared across teams, files actively being edited by their owners, and old records that needed to be preserved as-is. We needed an environment that current members could use easily and that would keep next year's newcomers from getting lost while searching for materials."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzMwIiBoZWlnaHQ9IjgzMiIgdmlld0JveD0iMCAwIDEzMzAgODMyIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkNGQ0ZDIi8+PC9zdmc+",
+          "caption": []
+        },
+        {
+          "type": "img",
+          "src": "https://blogfiles.pstatic.net/MjAyNjExMzBfMTQ0/MDAxNzk2MDM1OTk4NzUx.pQIOW-KPEoTIzBCaGV5p9K-SqCnfl8yMyLJcBZQhwwYg.T4XqXOvQa2TiSDaQ8ZlbBTXYBS9UH5Zx8bUBWXC7tZog.PNG/image.png?type=w1",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "A shared drive that had become difficult to manage"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTI0IiBoZWlnaHQ9IjgyOSIgdmlld0JveD0iMCAwIDE1MjQgODI5Ij48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkNGQ0ZDIi8+PC9zdmc+",
+          "caption": []
+        },
+        {
+          "type": "img",
+          "src": "https://blogfiles.pstatic.net/MjAyNjExMzBfMTg1/MDAxNzk2MDM2MDczNTY0.uS8ZcUl4nXXBXsnWiopLawARV66WAzO-_K0LA1_DtjAg.nLb10eXBlZwN3uJxRQ08RJx66E23fND-vKbxA1yUJvEg.PNG/image.png?type=w1",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "A vast collection of video footage captured with a GoPro mounted on the Baja car"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We were grateful to receive a four-bay NAS, the DiskStation DS925+, and two 4 TB hard drives from Synology. In this article, I’ll describe how we brought the DS925+ into the club room and began organizing our scattered materials and operating practices."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "2. Hardware Specifications and Initial Setup",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "The equipment provided for this project consists of a Synology DiskStation DS925+ and two NAS-grade 4 TB HDDs (HAT3300-4T)."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMjUwIiBoZWlnaHQ9IjE3NjIiIHZpZXdCb3g9IjAgMCAyMjUwIDE3NjIiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNGQ0ZDRkMiLz48L3N2Zz4=",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "The DS925+ and DSM screens we received. While setting up storage, we also organized users, shared folders, and access permissions."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "Key Specifications",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Assembling the hardware was much easier than expected. To install the 3.5-inch drives (HAT3300-4T), there was no need to get out a screwdriver and tighten screws one by one. We simply pulled out a drive tray from the front, removed the side panels, set the disk in place, and snapped the panels back on. Then we slid the assembled tray all the way into an empty bay and locked it. We installed 4 TB HDDs in two of the four bays. Even with the NAS powered on, the drives were recognized as soon as we aligned and slid the trays into their slots, which made installation straightforward."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "https://blogfiles.pstatic.net/MjAyNjExMzBfOTcg/MDAxNzk2MDM2MjEzNjE4.HVK2zdpn0YCpwIy23qxD1sDcG0gpDmKQN-m7EZEdzdYg.7MlOiF4omwTqECgT9cYFgzoDYJumGnYKvrj30cw6Qygg.PNG/image_(6).png?type=w1",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Easy installation: fit the drive into the tray and slide it in"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "The initial network setup was a little more challenging because of the campus network. At the time, incoming connections from outside the network to the NAS were blocked, making it difficult to reach the initial setup screen through the usual route. In the end, we connected the setup PC directly to the NAS with an Ethernet cable and completed the basic setup that way."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We were so busy working around the inbound connection restrictions that I unfortunately did not take screenshots of the direct connection process. After completing the basic setup, we configured storage, shared folders, and account and group permissions in DSM. We are also preparing an official connection environment in line with campus security procedures. We plan to document what we learned so the next administrator will not have to repeat the same troubleshooting."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "3. Storage Configuration (DSM and SHR)",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Data protection was our main concern when setting up the NAS. We installed two 4 TB drives, which add up to 8 TB on paper. Instead of using all 8 TB as storage, we selected Synology Hybrid RAID (SHR) and are adding the second drive to the array."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "This drive addition is not about increasing capacity; it is about adding redundancy so that the data can survive the sudden failure of one hard drive. Once the addition and synchronization are complete, the usable capacity will be about 4 TB (slightly less depending on system space and the file system). The two physical disks will function as a single storage space, with protection against the failure of one disk."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDIwIiBoZWlnaHQ9Ijg4MCIgdmlld0JveD0iMCAwIDI0MjAgODgwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkNGQ0ZDIi8+PC9zdmc+",
+          "caption": []
+        },
+        {
+          "type": "img",
+          "src": "https://blogfiles.pstatic.net/MjAyNjExMzBfMjcz/MDAxNzk2MDM2Mjk5OTg1.HSKCAkhAQr2ffL1w0qAhvD7w2-_4NRp2pxpKafDVXLEg.CaENLljEixR-JvdDrr8KHmzoF9RRljgn3K6xkULIaw8g.PNG/image_(7).png?type=w1",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Regardless of which tray holds a physical hard drive, once DSM groups the storage pool and volume together, regular members can simply work in the shared folders assigned to them. Administrators can also check drive health and synchronization progress at a glance in Storage Manager. Student clubs change server administrators every year, and their skills and experience vary. A UI that makes system status easy to understand is a real advantage when handing operations over to the next person."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "I also like that File Station for browsing files, User & Group settings for permissions, and Storage Manager for checking disk health are all integrated into DSM's web interface. Two of the four bays are currently empty. If we need more space later, we will consider expanding after reviewing the capacity we need, drive compatibility, and data protection options."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Feature references: "
+            },
+            {
+              "text": "Creating a Synology volume",
+              "href": "https://kb.synology.com/ko-kr/DSM/help/DSM/StorageManager/volume_create_volume"
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "Synology SHR guide",
+              "href": "https://kb.synology.com/ko-kr/DSM/tutorial/Which_models_have_limited_support_for_Synology_Hybrid_RAID_SHR"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "4. Shared Folders and Role-Based Permissions",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We first established the broad structure of shared folders based on the type of material, such as design files, study materials, and meeting minutes. We plan to refine the detailed organization by team, year, and project together with members as we move files over."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTUwIiBoZWlnaHQ9IjYxMiIgdmlld0JveD0iMCAwIDExNTAgNjEyIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkNGQ0ZDIi8+PC9zdmc+",
+          "caption": []
+        },
+        {
+          "type": "img",
+          "src": "https://blogfiles.pstatic.net/MjAyNjExMzBfNzkg/MDAxNzk2MDM2NTk5MzAw.kb5mh0ECWrK5IX8JKi41plbkb2kHgfXGhXxibMyv46Mg.Cu1uTyzygs7tY_L0waT02sdfBnmlS9F3OdOBQs5H10gg.JPEG/clipboard.jpeg?type=w1",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "The shared-folder management screen in DSM Control Panel. We started by separating folders according to the type of material."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "With more than 50 people using one server, separating permissions was essential. It would be a problem if someone accidentally overwrote a drawing that another member was actively working on, or deleted files from a previous cohort that needed to be preserved."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We created three groups in DSM—junior_users, senior_users, and core_users—and assigned read-only or read/write access to folders according to each group's role. In other words, we separated reference materials for new members, working materials that project members can edit, and materials managed by team leaders and administrators."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjUyIiBoZWlnaHQ9IjM1MiIgdmlld0JveD0iMCAwIDEyNTIgMzUyIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkNGQ0ZDIi8+PC9zdmc+",
+          "caption": []
+        },
+        {
+          "type": "img",
+          "src": "https://blogfiles.pstatic.net/MjAyNjExMzBfODkg/MDAxNzk2MDM2NjY3MzM2.k0riGBVW0MOGVzLH0IT3jRunH99z_Wq59DMijg-VItEg.WZPiAwHRk7rgUtgFvCMWyXBq_Yn_ccEjtaSjWxfxeA0g.PNG/image.png?type=w1",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "DSM user and group management screen. Access was set according to the purpose of the materials and members' roles."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NzAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNzcwIDQwMCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0ZDRkNGQyIvPjwvc3ZnPg==",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "The left image shows permissions for junior_users, and the right shows permissions for core_users. Editing access to design files and meeting minutes differs by role."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Managing permissions by group has made administration much easier. When a new member joins, we only need to create an account and add them to the appropriate group. We can also revoke or change access for members who have finished their term in a clean, consistent way that fits the club's operating procedures."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "5. Campus Network Security Setup",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Because the NAS is connected to the GIST campus network and serves as a shared server, meeting the school's security requirements was just as important as making the system convenient to use. Before enabling external access, we consulted the GIST Information Security Team to review account policies, access permissions, and firewall settings. We also formally requested and received approval for public IP mapping for external access and for opening the necessary service ports."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "The security features built into DSM have also been quite useful. We could apply most of the policies we needed through the web management interface without adding a separate security solution. The settings currently in place include:"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "Account and access controls:",
+                "bold": true
+              },
+              {
+                "text": " Role-based folder permissions, password policies, "
+              },
+              {
+                "text": "two-factor authentication (2FA)",
+                "bold": true
+              },
+              {
+                "text": " for the administrator account, and automatic blocking and account protection"
+              }
+            ],
+            [
+              {
+                "text": "Firewall:",
+                "bold": true
+              },
+              {
+                "text": " A whitelist approach that allows only necessary access, with permitted ports checked against the scope approved by the school"
+              }
+            ],
+            [
+              {
+                "text": "Logs and ongoing checks:",
+                "bold": true
+              },
+              {
+                "text": " SMB file-operation logging and retention, scheduled antivirus scans, and status checks through "
+              },
+              {
+                "text": "Log Center",
+                "bold": true
+              },
+              {
+                "text": " and "
+              },
+              {
+                "text": "Security Advisor",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzg5IiBoZWlnaHQ9IjkyNCIgdmlld0JveD0iMCAwIDEzODkgOTI0Ij48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkNGQ0ZDIi8+PC9zdmc+",
+          "caption": []
+        },
+        {
+          "type": "img",
+          "src": "https://blogfiles.pstatic.net/MjAyNjExMzBfMjQ5/MDAxNzk2MDM2NzU5NDI0.LGFBvBId4Ux6czFZlBpimvrfv5VGV1Bc3fyjxemkrYcg.edYJrAtGjG2eoENgoqTq52so3fFfiuvwQ2l0v9rvdV4g.PNG/image_(8).png?type=w1",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "The screen with 2FA enabled"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We are keeping approved items separate from the actual connection status as we check the setup. We also plan to document regular maintenance procedures, such as DSM and package updates and log reviews, so that the same level of security can be maintained when responsibility changes hands."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Feature references: Synology NAS security hardening guide · DSM security and log specifications"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "6. Dividing Roles with Our Existing Collaboration Tool (Mattermost)",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "As we organized file storage, we naturally began thinking about how to coordinate it with our messaging tool. In fact, even before receiving the Synology NAS, our club had been running Mattermost as its team messenger on a self-managed Ubuntu server."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "The self-managed Ubuntu server that ran Mattermost before the NAS was introduced."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Managing the server ourselves brought a steady stream of small and large issues. Sometimes the connection dropped; sometimes the system became unresponsive after we changed a setting; and some days, photos or files simply would not upload. Whenever that happened, members would return to the KakaoTalk group chat and shout, “Mattermost is down!”"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Chat records from the outages and slowdowns that caused inconvenience."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Even so, Mattermost remains our primary collaboration tool because it lets us keep work announcements and project discussions in their respective channels while separating casual conversation into a Random channel."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Mattermost in use for work discussions and everyday communication."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "The workflow we want to establish is simple: keep the actual files and final deliverables on the NAS, and keep the discussions and decisions about those files in Mattermost. Our goal is to connect conversations in the messenger with the files on the NAS, rather than letting the two become disconnected."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "7. Practical Plans: Design History, Our First Formula Inspection, and Archiving",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "1) Keep the context alongside files and revisions"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Imagine that we need to move the bolt holes on a bracket during fabrication. If we simply overwrite the file, another member who opens it later may wonder, “Why on earth was this hole moved?” and miss the context."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Going forward, we plan to post a photo of the interference and the reason for the change in Mattermost so the people responsible can review it. We will save the revised CAD file and drawing in the NAS project folder, then record the file path and version in the Mattermost thread. We are still establishing this workflow, so rather than imposing complicated rules from the start, we plan to apply it to frequently used files first and refine the guidelines to suit the working styles of all three teams."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "https://cafeptthumb-phinf.pstatic.net/MjAyNjExMzBfMjc3/MDAxNzk1OTczMDYzNTM0.pQH-zINc1PziNleQ9lDeybGFG9XSLcV9MjnVMcZOYf4g.jrqxehIOQGkRLRD7jtlVY6l2HPMefPsLXoc3EOJMPOcg.PNG/SE-d4f8daac-2a3a-4830-b25a-9fc4a1bd103e.png?type=w1600",
+          "caption": []
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDY4IiBoZWlnaHQ9IjI2OSIgdmlld0JveD0iMCAwIDE0NjggMjY5Ij48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkNGQ0ZDIi8+PC9zdmc+",
+          "caption": []
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "2) A preparation space for our first Formula inspection"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We also plan to make active use of the NAS as we prepare for the inspection process for our first Formula car. Since this is our first time going through the process, our immediate priority is to avoid missing any materials. We plan to organize competition rules, preparation checklists, submitted drawings and supporting calculations, and records of questions and answers with the organizing committee by category, so all members can cross-check the latest documents. The records and lessons we compile this year will be a useful reference for next year's Formula team."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "3) Project archives organized by year"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Student clubs change members every year. We have started collecting past activity materials in the NAS archive so that they do not disappear along with members' personal laptops. We have already begun organizing previous car-building materials and research notes in the Archive folder in File Station, and plan to add to it year by year. If we preserve not only final CAD files but also why we chose a particular design and the problems we encountered during fabrication, the archive will be valuable to all three teams: BAJA, Formula, and Autonomous Driving."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We have begun organizing past activity materials in File Station's Archive/2022 folder."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDEwIiBoZWlnaHQ9IjU2NiIgdmlld0JveD0iMCAwIDEwMTAgNTY2Ij48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkNGQ0ZDIi8+PC9zdmc+",
+          "caption": []
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "8. Closing Thoughts",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We have now established the basics of file management, including shared folders, account and group permissions, and campus network security settings. The next steps are clear:"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "Organize and migrate existing project materials scattered across different locations to the NAS"
+              }
+            ],
+            [
+              {
+                "text": "Refine the folder structure and permissions based on the actual workflows of the three teams"
+              }
+            ],
+            [
+              {
+                "text": "Establish backup targets, schedules, and restore-testing procedures separately from RAID redundancy"
+              }
+            ],
+            [
+              {
+                "text": "Verify the stability of external access and the integration with Mattermost"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We will share more once the system is in full use, including the transfer speeds and overall experience when multiple members upload and download large CAD files."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We hope the design and fabrication experience that members have built up through many late nights will remain part of the club's record instead of getting lost, and will carry forward into future projects. With the DS925+ and DSM environment provided to us, we will do our best to operate the system well and help GBungE build cars and grow in a more organized way."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We would like to thank "
+            },
+            {
+              "text": "Synology",
+              "bold": true
+            },
+            {
+              "text": " for supporting student club activities and helping us build a new working environment."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     "slug": "4208200a5f98807fb3aae7b49914692d",
     "category": "설계",
     "team": "manufacturing",
@@ -604,6 +1968,1761 @@
           "text": [
             {
               "text": "Take care and don’t catch a cold in this change of seasons. Good luck, everyone!"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "4008200a5f98809d8222d6c1fc428318",
+    "category": "이야기",
+    "team": "Etc",
+    "author": "김예원",
+    "date": "2026-10-21",
+    "cover": null,
+    "thumb": "/notion/4008200a5f98809d8222d6c1fc428318-1.jpg",
+    "title": {
+      "ko": "지붕이 웹 구축과 SEO (1)",
+      "en": "Building the G-BungE Website and SEO (Part 1)"
+    },
+    "excerpt": {
+      "ko": "안녕하세요, 26학번 김예원입니다. 좋은 기회가 생겨 지붕이 웹페이지를 개발하게 됐습니다.",
+      "en": "Hello, I'm Yewon Kim. I had the opportunity to build our team's website."
+    },
+    "body": {
+      "ko": [
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "안녕하세요, 26학번 김예원입니다. 좋은 기회가 생겨 지붕이 웹페이지를 개발하게 됐습니다."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4008200a5f98809d8222d6c1fc428318-1.jpg",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": " 많은 관심 부탁드립니다. 아래는 개발기입니다."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "왜 만들었나",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Formula로 넘어가면서 프로젝트의 규모가 제법 커졌습니다. 우리 동아리도 그렇고, 기술 규모도 그렇고, 필요한 자원의 규모도 마찬가지입니다. F1도 그렇고 Formula student도 그렇고, 단순 기술만에 대한 얘기는 아니니까요. 스폰서 유치와 브랜드 홍보는 기술 개발만큼이나 중요한 부분입니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "우리 팀을 정리해서 볼 수 있었음 좋겠다고 생각했고, 후원사에게 제시할만한 하나의 자료가 있었으면 좋겠다는 생각에 페이지 구축을 결심했습니다. 작게는 스폰서, 크게는 모두에게 우리 팀을 소개할 하나의 페이지를 만드는 게 목표였습니다. 결과적으로 성공적인 결정이었고, 나름 만족스럽게 만들어진 것 같아 기쁩니다."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "기획과 설계"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "프로덕트 개발의 큰 병목 중 하나는 ‘사람’입니다. 업무를 분배하고 각자의 할 일에 집중한다면 효율적이고, 퀄리티가 올라가 보이기 쉽지만, 그 소통 자체가 큰 병목이 될 수 있습니다. 과감히 기획/디자인/개발을 혼자 맡아서 했습니다. 웹 개발 자체가 깜짝 이벤트 같은 느낌이긴 했습니다."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4008200a5f98809d8222d6c1fc428318-2.png",
+          "caption": [
+            {
+              "text": "figma 속 무수한 수정의 흔적들"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "빠르게 웹을 띄우는 게 우선이라 생각해서 기획 단계에 오랜 시간을 쓰지 않았습니다. 거슬리는 디자인을 하지 않기 위해 나름 노력했는데요. 어떨지는 모르겠습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "이 사이트를 만들며 세운 기준은 하나였습니다. 얼마나 멋지고 끝내주느냐가 아니라(이것도 물론 중요합니다.), 제가 떠난 뒤에도 이 사이트가 유지될 수 있는가."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "학생 팀의 웹사이트는 대개 만든 사람이 졸업하면 함께 멈춥니다. 아무도 코드를 열어보지 않고, 몇 년 전 게시글이 첫 화면을 지킵니다. 그걸 썩 좋게 생각하지는 않습니다. 개발자 본인이 없어도 편하게 이용할 수 있는 사이트를 만들고 싶었습니다. 애당초 유지보수를 할 필요가 없는 웹이 제일이겠지만 현실적으로 그건 불가하니까요."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "개발 스택"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "스택은 React+Vite와 Tailwind입니다. 범용성이 높고, 일단 개발자인 제가 제일 익숙합니다. 인스타그램 게시글은 Behold로, 블로그 글은 Notion API로 불러옵니다. 현재 github page로 호스팅하고 있는데, SEO를 생각했을 때 Cloudflare hosting으로 바꿀 예정입니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "그리고 가장 중요한 원칙으로 이 사이트는 백엔드 없는 정적 웹사이트입니다. 백엔드가 생기는 순간 보안을 생각해야 하고, 서버를 관리할 사람이 필요해집니다. AI에게 보안을 맡기기는 썩 유쾌하지는 않은 일입니다. 팀원 목록과 소개글처럼 자주 바뀌지 않는 정보는 과감히 하드코딩했습니다."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "개발자가 아니어도 쓸 수 있는 블로그"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "정적 사이트의 약점은 콘텐츠 업데이트입니다. 글 하나 올리려고 코드를 고쳐야 한다면 아무도 글을 쓰지 않습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "그래서 "
+            },
+            {
+              "text": "인포팀 블로그",
+              "href": "https://blog.gistory.me/"
+            },
+            {
+              "text": "에서 아이디어를 얻었습니다. 부원은 Notion 데이터베이스에 글을 쓰고 상태를 Published로 바꾸기만 하면 됩니다. 그러면 매일 새벽 4시에 사이트에 반영됩니다. 좋은 시스템 구축해두신 GSA Infoteam의 심XX 선배님, 이XX 선배님께 감사드리며, 인포팀에도 많은 관심 부탁드리겠습니다."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4008200a5f98809d8222d6c1fc428318-3.png",
+          "caption": [
+            {
+              "text": "인포팀 블로그"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "물론 유지보수를 할, 컴퓨터에 대한 아주 기초적인 지식이 있는 한 명 정도는 팀에 있어야 하고, 그 정도는 있을 것이라는 희망을 가져봅니다. (없다면 구글 사이트를 사용하는 것도 방법입니다.)"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4008200a5f98809d8222d6c1fc428318-4.png",
+          "caption": [
+            {
+              "text": "실제 노션 페이지"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "물론 유지보수를 할, 컴퓨터에 대한 아주 기초적인 지식이 있는 한 명 정도는 팀에 있어야 하고, 그 정도는 있을 것이라는 희망을 가져봅니다. (없다면 구글 사이트를 사용하는 것도 방법입니다.)"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "Vibe-coded"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "이번 작업에서 저는 디자인 시스템을 정의했고, 개발은 Claude에게 맡긴 뒤 검수만 했습니다. 클린 코드나 아키텍처에는 큰 관심이 없었습니다. 추후 SEO 최적화를 위해서 수정하기는 해야겠죠… Vite 환경변수에 API 키를 그대로 박아 클라이언트에 노출시키는 식의 일만은 곤란하니 그런 부분만 체크했습니다. "
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "말하기도 입 아프지만 AI가 정말 많이 좋아졌더라고요. 이제 중요한 건 코드를 얼마나 잘 치느냐가 아니라 무엇을 만들지, 그리고 무엇을 만들지 않을지를 정하는 일이라는 걸 체감했습니다. 그리고 그것을 어떻게 보여줄지를요."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "유지보수"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "당연한 일이지만 여러 오류가 많았습니다. 최대한 유지가능한 형태로 운용하려 노력하고 있습니다."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4008200a5f98809d8222d6c1fc428318-5.png",
+          "caption": [
+            {
+              "text": "엣지케이스 열심히 찾아주신 한철순선배님 감사합니다…ㅎㅎ"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "최근엔 트래픽 파악을 위해 google analytics도 붙여뒀습니다. 붙인지 한 달 좀 안 됐습니다. 적당히 트래픽이 찍히기는 하지만, 블로그 통해 외부 트래픽 유입을 목표로 두고 기획했던지라 성공적이라고 보기는 어려운 수치입니다. 이 부분은 차차 개선해보겠습니다."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "이스터에그"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "제가 페이지를 개발할 기회가 생기면 꼭 넣는 게 있는데, 바로 이스터에그입니다. 이를테면 메인 화면에서 HV팀의 배너를 세 번 열었다 닫으면 전기 이펙트가 튑니다. 이런 숨은 장치가 이 사이트에 네 개 있습니다. 나머지 셋은 직접 찾아보시길 바랍니다."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "브랜딩"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "브랜딩에 대해서는 사실 깊이 고민하지 못했습니다. 그래서 이제야 묻습니다. 지붕이의 브랜드가 있다면 그건 무엇일까요? 팀 전체로 보면, 저희는 과학기술원이라는 특수한 연구기관에 속해 있습니다. 전문성과 영재성이 아이덴티티가 될 수 있을 것이고, 그중에서도 가장 인원이 적은 GIST이므로 저희의 정체성은 소수정예일 것입니다.\n\n포뮬러팀은 이번이 첫 참가인 루키팀입니다. 그리고 바하팀은 더 특별합니다. 원래 계획에 없던 팀입니다. 대회장에서 엔진음에 매료된 신입생들이 스스로 모여 꾸린 팀입니다. 누가 시켜서가 아니라 소리에 반해서 시작했다는 것, 매력적인 성격입니다.\n\n어느 쪽이든 공통점은 하나입니다. 고전적인 틀에서 벗어난 새로운 팀이라는 것입니다. 해서 영문 팀 소개 문단 끝에 다음과 같은 문구를 넣었습니다."
+            }
+          ]
+        },
+        {
+          "type": "quote",
+          "text": [
+            {
+              "text": "Every champion starts as a rookie, so do we.",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "신생팀의 포부를 재밌게 담은 문장이라 맘에 듭니다."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "마무리하며"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "종종 PM 선배에게 웹페이지를 스폰서분들이 많이 좋아하신다는 말씀을 듣는데요, 그런 얘기를 들을 때마다 기분이 좋습니다. 혼자 하는 일이 아니고, 지원해주시고 응원해주시는 스폰서분들이 계시기에 가능한 일인만큼, 이런 수단을 거쳐서 한 팀처럼 느낄 수 있으셨으면 좋겠습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "이후 시간이 된다면 SEO(Search Engine Optimization, 검색 엔진 최적화)를 진행할 예정입니다. 쉽게 말해 검색 엔진에 이 페이지가 더 잘 잡히게 코드를 최적화하는 과정입니다. 블로그 글로 유입되는 사례가 생길수록 트래픽이 늘어나니까요. 다음 글은 그 내용에 대해 다뤄볼까 합니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "아쉬움도 많고 아직 부족한 점이 많지만, 좋은 출발점이 되기를 바라고 있습니다. 읽어주셔서 감사합니다."
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Hello, I'm Yewon Kim. I had the opportunity to build our team's website."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4008200a5f98809d8222d6c1fc428318-en-1.jpg",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "I hope you'll check it out. "
+            },
+            {
+              "text": "gbunge.com",
+              "href": "http://gbunge.com/"
+            },
+            {
+              "text": " Here's the story behind its development."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "Why I Built It",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "As we moved into Formula, the project grew considerably. In the size of our club, the scope of the technology, and the resources we needed. Formula1 and Formula Student aren't just about technology. Securing sponsors and promoting our brand are just as important as developing the technology."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "I wanted a place where people could get a clear overview of our team, and a resource we could share with potential sponsors. That’s why I decided to build a page introducing our team to sponsors and, more broadly, to everyone. It turned out to be a great decision, and I'm happy with how it came together."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "Planning and Design"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Generally, one of the biggest bottlenecks in product development is people. Dividing up the work and letting everyone focus on their own tasks can seem more efficient and improve quality, but the communication required can itself become a major bottleneck. I decided to take on planning, design, and development by myself. In a way, building the website was a bit of a surprise project."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4008200a5f98809d8222d6c1fc428318-en-2.png",
+          "caption": [
+            {
+              "text": "The many iterations in Figma"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "I thought getting the site up quickly should come first, so I didn't spend too long on planning. I did try to avoid making design choices that felt awkward, though I'm not sure how well I succeeded."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "I had one guiding principle for this site: not how impressive or spectacular it was (though that matters too), but whether it could be maintained after I left."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Student team websites often stop being maintained when their creator graduates. No one opens the code, and posts from years ago stay on the homepage. I don't think that's a good thing. I wanted to build a site that would be easy to use even without its developer. Ideally, a website wouldn't need maintenance at all, but that's not realistic."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "Tech Stack"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "The stack is React + Vite and Tailwind. They're widely used, and I'm most familiar with them as a developer. Instagram posts are brought in through Behold, and blog posts through the Notion API. The site is currently hosted on GitHub Pages, but I plan to move it to Cloudflare Hosting with SEO in mind."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Most importantly, this is a static website with no backend. The moment you add a backend, you have to think about security and someone has to manage the server. Leaving security in AI's hands isn't something I'm comfortable with. Information that doesn't change often, like the team roster and member bios, is hard-coded."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "A Blog That Non-Developers Can Use"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "The downside of a static site is that updating content can be difficult. If people have to edit code just to publish a post, no one will write."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "So I took inspiration from the "
+            },
+            {
+              "text": "Infoteam Blog",
+              "href": "https://blog.gistory.me/"
+            },
+            {
+              "text": ". Members just write a post in a Notion database and change its status to Published. The post then appears on the site every day at 4 a.m. My thanks to GSA Infoteam seniors Sim and Lee for building such a great system. And please check out Infoteam, too."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4008200a5f98809d8222d6c1fc428318-en-3.png",
+          "caption": [
+            {
+              "text": "The Infoteam Blog"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Of course, the team still needs at least one person with basic computer knowledge who can handle maintenance. I hope we'll have someone like that. (If not, Google Sites is another option.)"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4008200a5f98809d8222d6c1fc428318-en-4.png",
+          "caption": [
+            {
+              "text": "An actual Notion page"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Of course, the team still needs at least one person with basic computer knowledge who can handle maintenance. I hope we'll have someone like that. (If not, Google Sites could be nice option.)"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "Vibe-coded"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "For this project, I defined the design system, then handed development over to Claude and focused on reviewing the results. I wasn't too concerned with clean code or architecture. I'll need to revisit those areas for SEO optimization later… I did make sure to avoid things like putting an API key in a Vite environment variable where it would be exposed on the client."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "It's almost become a cliché, but AI has gotten remarkably good. I realized firsthand that what matters now isn't how well you can write code, but deciding what to make and what not to make and how to present it. (so called UX or Brand something like that)"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "Maintenance"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "As you'd expect, I ran into plenty of errors. I'm doing my best to keep the site maintainable."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/4008200a5f98809d8222d6c1fc428318-en-5.png",
+          "caption": [
+            {
+              "text": "Thanks to HV team lead for finding all those edgecases :))"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Recently, I also added Google Analytics to track traffic. It's been just under a month since I set it up. We're seeing a modest amount of traffic, but since the site was designed to bring in visitors from outside through the blog, I wouldn't call these numbers a success yet. I'll work on improving this over time."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "Easter Eggs"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Whenever I get the chance to build a page, I always add an Easter egg. For example, if you open and close the HV team's banner three times on the home screen, an electric effect flashes. There are four hidden features on the site in total. See if you can find the other three."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "Branding"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "I hadn't given branding much thought, so let me ask now: what is GbungE's brand? As a team, we're part of a specialized science and technology research institute. Professionalism and giftedness could be part of our identity, and as the smallest team among the institutes, we might be defined by being small but elite."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "The Formula team is a rookie team competing for the first time. The Baja team is even more special: it wasn't part of the original plan. New students who were captivated by the sound of engines at a competition came together and formed the team on their own. They weren't told to do it, they were drawn in by the sound. That's a compelling story."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Either way, there's one thing we have in common: we're a new team stepping outside the traditional mold. So I added the following line to the end of our team's English introduction:"
+            }
+          ]
+        },
+        {
+          "type": "quote",
+          "text": [
+            {
+              "text": "Every champion starts as a rookie, so do we.",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "I like it because it captures the ambition of a new team in a fun way."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": [
+            {
+              "text": "Wrapping Up"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Our Project Manager often tells me that our sponsors really like the website, and it makes me happy every time. What we are doing is not something we could do alone. It was possible because our sponsors support and cheer us on. I hope the website helps them feel like they're part of the same team, as it is."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "If I have time, I'd like to work on SEO (Search Engine Optimization), or making the site easier for search engines to find. The more people discover us through blog posts, the more our traffic will grow. Maybe I'll write about that next time."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "There are plenty of things I wish I'd done better, and plenty still to improve, but I hope this will be a good starting point. Thanks for reading."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "40b8200a5f9880d989adfc7f69f4742b",
+    "category": "엔지니어링",
+    "team": "low-voltage",
+    "author": "박미소",
+    "date": "2026-09-17",
+    "cover": null,
+    "thumb": "/notion/40b8200a5f9880d989adfc7f69f4742b-1.png",
+    "title": {
+      "ko": "[2027 E-Formula 제작기 #2] JLCPCB PCB 제작 및 검증",
+      "en": "[2027 E-Formula Build Log #2] JLCPCB PCB Manufacturing and Verification"
+    },
+    "excerpt": {
+      "ko": "지난 제작기에서는 2027 Formula Student Korea E-Formula 차량에 적용할 Precharge, TSAL, BSPD, AVI, RTD 등 주요 전장 시스템의 회로 설계 과정을 소개했습니다.",
+      "en": "In the previous build log, I introduced the circuit design process for key electrical systems to be used in the 2027 For…"
+    },
+    "body": {
+      "ko": [
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "지난 제작기에서는 2027 Formula Student Korea E-Formula 차량에 적용할 "
+            },
+            {
+              "text": "Precharge, TSAL, BSPD, AVI, RTD 등 주요 전장 시스템의 회로 설계 과정",
+              "bold": true
+            },
+            {
+              "text": "을 소개했습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "회로 설계와 PCB Layout을 완료한 뒤, 실제 차량에 적용하기 위한 PCB 제작을 진행했습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "https://jlcpcb.com/kr",
+              "href": "https://jlcpcb.com/kr"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "이번 전장 PCB 제작은 "
+            },
+            {
+              "text": "JLCPCB의 지원을 받아 진행하였으며",
+              "bold": true
+            },
+            {
+              "text": ", 이번 글에서는 설계한 PCB가 실제 기판으로 제작되는 과정과 부품 실장 과정을 소개하려고 합니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "아래는 바로 JLCPCB를 통해 제작된 전장 PCB입니다!",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "PCB 제작 이후 각 회로에 필요한 부품들을 회로도와 부품 배치를 확인하면서 각 PCB에 필요한 부품을 순차적으로 실장했습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "하얀색 PCB가 보이시나요? 흰색이 예쁘다고 생각하지만 배송문제로 인해 그다음부터는 초록색으로.."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "PCB에 부품 납땜하고 테스트해보니 아주 잘 작동하더라!"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "라고 말할 수 있으면 좋았겠지만.. 역시 한 번에 성공할 수는 없죠"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "다들 PCB가 처음이라 미숙해서 휴먼에러가 많네요^^ㅎㅎ"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Low-side switching으로 구성하려다가 습관적으로 공통 GND라고 생각해서 High-side switching으로 구성하기도 했고,"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "820k 대신 820R 끼우기 등.... 위에는 무려 풋프린트 할당을 잘못하여 NMOS 핀을 꼬아서 테스트했어요..."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "전부 다 갈아야하지만 괜찮아요^^ 아직 9월이니까"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "회로도만 볼 때는 발견하지 못했던 실수들이 많아 앞으로는 시뮬레이션을 먼저 해보려고 합니다. ex. Falstad Circuit Simulator"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "얼마나 필요할지 예상을 잘 못해서 중간에 부족해진 경우도 생겨서 지연되기도 했구요"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "결론적으로는 소자 부족, 풋프린트 할당 오류 등 여러 우여곡절이 있었지만 SDC 개별 회로 중 Precharge, BSPD, TSAL, AVI의 회로 검증을 완료했다!라고 말할 수 있겠네요."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "RTD는 왜 안되는지 아직 못찾았지만...ㅠㅠ 일단 브레드보드로 해봅시다,,"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/40b8200a5f9880d989adfc7f69f4742b-1.png",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "부품 실장이 완료된 전장 PCB로 Precharge랑 BSPD만 연결하고 다른 것들은 일단 스위치로 대체하여 SDC 검증을 먼저 진행했다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "오른쪽 사진은 너무 예쁘다면서 햇빛에 몇시간 비춰보기까지 하는 "
+            },
+            {
+              "text": "Bendor",
+              "bold": true
+            },
+            {
+              "text": "사에서 후원받은 IMD인데요, 팀장 친구가 상용품이 확실히 예쁘다고 아주 좋아합니다. 작동 테스트도 진행했으나 왜인지 모르게 fault가....... 추후 해결해보죠"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "1차 회로 검증에서 발견한 오류 및 회로 안정성 개선을 위해 후일 2차 회로 검증이 예정되어 있습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "자문을 구해봤는데 논리소자를 최소화하고 전원선의 정격 전류에 마진을 더 둬야 한다, 신호 손실을 최소화해야 한다 등 회로 안정성에 대한 피드백을 많이 받아서 이 부분을 좀 더 고민하여 수정한 PCB를 다시 발주하는 걸로.."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "다음 제작기에서는 개선된 PCB의 "
+            },
+            {
+              "text": "동작 테스트",
+              "bold": true
+            },
+            {
+              "text": "로 돌아오겠습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "PCB 제작을 지원해주신"
+            },
+            {
+              "text": " JLCPCB에 감사드립니다.",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "In the previous build log, I introduced the circuit design process for key electrical systems to be used in the 2027 Formula Student Korea E-Formula car, including "
+            },
+            {
+              "text": "Precharge, TSAL, BSPD, AVI, and RTD",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "After completing the circuit design and PCB layout, we moved on to manufacturing the PCBs for use in the actual car."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "https://jlcpcb.com/kr",
+              "href": "https://jlcpcb.com/kr"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "This electrical PCB manufacturing was supported by JLCPCB.",
+              "bold": true
+            },
+            {
+              "text": " In this post, I'll walk through how our designed PCBs were manufactured and how the components were assembled."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Here are the electrical PCBs manufactured through JLCPCB!",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "After the PCBs were manufactured, we assembled the components needed for each circuit onto each board, referring to the schematics and component layouts as we went."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Can you spot the white PCB? I think the white looks nice, but shipping issues meant we switched to green after that…"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "I wish I could say, “We soldered the components onto the PCBs, tested them, and everything worked perfectly!”"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "But, well… things don't usually work on the first try."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "It was everyone's first time working with PCBs, so we were inexperienced and made plenty of human errors ^^ haha"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "I meant to use low-side switching, but out of habit I assumed the ground was common and ended up configuring it for high-side switching instead."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "I also installed an 820R resistor instead of an 820k one… In the photo above, I even tested the board with the NMOS pins crossed because I assigned the footprint incorrectly..."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We'll have to replace everything, but it's okay ^^ It's only September, after all."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "There were lots of mistakes we couldn't catch just by looking at the schematics, so next time I'll try simulating the circuits first—for example, with Falstad Circuit Simulator."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We also underestimated how many components we'd need and ran short partway through, which caused some delays."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "In the end, we ran into all kinds of issues, including component shortages and footprint assignment errors. Still, we can say we've completed circuit verification for the Precharge, BSPD, TSAL, and AVI circuits in the SDC."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We still haven't figured out why the RTD isn't working...ㅠㅠ For now, let's try it on a breadboard..."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/40b8200a5f9880d989adfc7f69f4742b-en-1.png",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "With the components assembled on the electrical PCBs, we connected only the Precharge and BSPD circuits and temporarily replaced the others with switches so we could verify the SDC first."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "The device in the photo on the right is an IMD sponsored by "
+            },
+            {
+              "text": "Bendor",
+              "bold": true
+            },
+            {
+              "text": ". The team lead's friend liked it so much that they even left it in the sunlight for hours, saying it looked beautiful. Commercial products really are nice! We tested its operation too, but for some reason it went into fault... We'll troubleshoot it later."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "A second round of circuit verification is planned to address the issues found during the first round and improve circuit stability."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We asked for advice and received lots of feedback on circuit stability: minimize the number of logic components, leave more margin in the rated current of the power lines, minimize signal loss, and so on. We'll think these points through and order a revised PCB..."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "I'll be back in the next build log with an "
+            },
+            {
+              "text": "operational test",
+              "bold": true
+            },
+            {
+              "text": " of the improved PCB."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Thank you to "
+            },
+            {
+              "text": "JLCPCB for supporting our PCB manufacturing.",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "40b8200a5f988060a2d3cdf4a6e7f5d6",
+    "category": "엔지니어링",
+    "team": "low-voltage",
+    "author": "박미소",
+    "date": "2026-09-16",
+    "cover": null,
+    "thumb": "/notion/40b8200a5f988060a2d3cdf4a6e7f5d6-1.png",
+    "title": {
+      "ko": "[2027 E-Formula 제작기 #1] 전장 시스템 PCB 설계",
+      "en": "[2027 E-Formula Build Log #1] Electrical Systems PCB Design"
+    },
+    "excerpt": {
+      "ko": "광주과학기술원(GIST) 자작차 동아리 G-BungE는 2027 Formula Student Korea E-Formula 첫 참가를 위해 차량을 제작하고 있습니다.",
+      "en": "G-BungE, the student-built car club at Gwangju Institute of Science and Technology (GIST), is building a car for its fir…"
+    },
+    "body": {
+      "ko": [
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "광주과학기술원(GIST) 자작차 동아리 G-BungE는 2027 Formula Student Korea E-Formula 첫 참가를 위해 차량을 제작하고 있습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "E-Formula 차량에는 구동 배터리와 인버터, 모터뿐만 아니라 고전압 시스템을 안전하게 제어하고 차량 상태를 확인하기 위한 다양한 전장 시스템이 필요합니다. 이번 시즌에는 이러한 시스템에 사용되는 여러 PCB를 직접 설계하고 제작하고 있습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "PCB 제작은 "
+            },
+            {
+              "text": "JLCPCB의 지원",
+              "bold": true
+            },
+            {
+              "text": "을 받아 진행하고 있으며, 이번 글에서는 PCB 설계 과정을 간단히 소개하려고 합니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "https://jlcpcb.com/kr",
+              "href": "https://jlcpcb.com/kr"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "회로 설계와 PCB Layout에는 KiCad를 사용하고 있고, 회로도를 작성한 뒤 부품 선정과 배치, 배선 작업을 진행하며 실제 차량 환경에서 사용할 수 있도록 각 PCB를 설계 중에 있습니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "현재는 Precharge, TSAL, BSPD, AVI, RTD 등 차량의 주요 전장 시스템에 사용될 PCB를 제작하고 있습니다."
+            }
+          ]
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "Precharge",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/40b8200a5f988060a2d3cdf4a6e7f5d6-1.png",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "고전압 시스템을 바로 연결할 경우 순간적으로 큰 전류가 흐를 수 있기 때문에, E-Formula 차량에서는 본격적인 고전압 연결 전에 초기충전 과정이 필요하다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Precharge 동작에 필요한 조건을 판단하기 위해 타이머 및 comparator로 이루어진 회로를 구성했다."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "TSAL",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/40b8200a5f988060a2d3cdf4a6e7f5d6-2.png",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "TSAL(Tractive System Active Light)",
+              "bold": true
+            },
+            {
+              "text": "은 차량의 고전압 시스템 상태를 외부에서 확인할 수 있도록 표시하는 장치이다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "차량의 상태 신호를 받아 상황에 맞게 TSAL 표시를 제어할 수 있도록 회로를 구성했다."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "BSPD",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/40b8200a5f988060a2d3cdf4a6e7f5d6-3.png",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "BSPD(Brake System Plausibility Device)",
+              "bold": true
+            },
+            {
+              "text": "는 차량의 제동 상태와 구동 상태를 비교하여 비정상적인 상황을 감지하기 위한 안전 시스템이다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "여러 입력 신호를 바탕으로 이상 상태를 판단하고 필요한 제어 신호를 출력할 수 있도록 회로를 구성했다."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "AVI"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/40b8200a5f988060a2d3cdf4a6e7f5d6-4.png",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "AVI(Accumulator Voltage Indicator)",
+              "bold": true
+            },
+            {
+              "text": "는 차량의 고전압 시스템 상태를 확인할 수 있도록 표시하는 장치이다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "고전압 시스템의 상태를 판단하고 이를 운전자 및 작업자가 확인할 수 있도록 표시할 수 있는 회로를 설계했다."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "RTD"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/40b8200a5f988060a2d3cdf4a6e7f5d6-5.png",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "RTD(Ready to Drive)",
+              "bold": true
+            },
+            {
+              "text": " 시스템은 차량이 주행 가능한 상태가 되었음을 운전자와 주변에 알리기 위한 기능이다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "차량의 주행 준비 상태를 판단하고, 조건이 만족되었을 때 운전자에게 이를 알릴 수 있도록 제어 회로를 구성했다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "회로 설계를 완료하고 나서는 회로도를 실제 PCB로 제작하기 위한 Layout 작업을 진행..."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/40b8200a5f988060a2d3cdf4a6e7f5d6-6.png",
+          "caption": [
+            {
+              "text": "KiCad PCB Editor - BSPD"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "KiCad PCB Editor를 이용하여 부품 배치와 배선 작업을 진행한 모습"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/40b8200a5f988060a2d3cdf4a6e7f5d6-7.png",
+          "caption": [
+            {
+              "text": "KiCad 3D Viewer - BSPD"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "현재 각 전장 PCB의 회로 설계와 Layout 작업을 순차적으로 진행하고 있습니다. 설계가 완료된 PCB는 제작 데이터를 최종 검토한 뒤 "
+            },
+            {
+              "text": "JLCPCB를 통해 제작하였고, ",
+              "bold": true
+            },
+            {
+              "text": "이후 제작된 PCB에 직접 부품을 실장하고 개별 동작 테스트와 차량 통합 테스트를 진행할 예정입니다."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "LV팀에 소속된 친구들이 대부분 KiCad를 만져보는 것이 처음인데도 불구하고 다들 열심히 하고 있네요. 기특한 친구들ㅎㅎ 그리고 특히 회로 설계할 때 체감이 잘 되는데 GPT 성능이 매우 좋더라구요ㅎㅎㅎㅎ"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "다음 제작기에서는 JLCPCB를 통해 실제로 제작된 PCB와 조립 과정을 소개하겠습니다."
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "G-BungE, the student-built car club at Gwangju Institute of Science and Technology (GIST), is building a car for its first entry in the 2027 Formula Student Korea E-Formula competition."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "An E-Formula car needs more than a traction battery, inverter, and motor. It also requires a range of electrical systems to safely control the high-voltage system and monitor the vehicle's status. This season, we're designing and building several PCBs for these systems."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "PCB production is supported by "
+            },
+            {
+              "text": "JLCPCB",
+              "bold": true
+            },
+            {
+              "text": ". In this post, I'll give a brief overview of our PCB design process."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "https://jlcpcb.com/kr",
+              "href": "https://jlcpcb.com/kr"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We're using KiCad for circuit design and PCB layout. After drawing the schematics, we select and place components and route the traces, designing each PCB for use in the actual vehicle."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We're currently designing and building PCBs for key vehicle electrical systems, including Precharge, TSAL, BSPD, AVI, and RTD."
+            }
+          ]
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "Precharge",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/40b8200a5f988060a2d3cdf4a6e7f5d6-en-1.png",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Connecting the high-voltage system all at once can cause a large current to flow momentarily. That's why an E-Formula car needs a precharge process before the main high-voltage connection is made."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We built a circuit with a timer and comparator to determine whether the conditions for precharge operation have been met."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "TSAL",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/40b8200a5f988060a2d3cdf4a6e7f5d6-en-2.png",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "TSAL (Tractive System Active Light)",
+              "bold": true
+            },
+            {
+              "text": " indicates the status of the vehicle's high-voltage system so it can be seen from outside the car."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We designed a circuit that receives the vehicle's status signals and controls the TSAL display accordingly."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "BSPD",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/40b8200a5f988060a2d3cdf4a6e7f5d6-en-3.png",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "BSPD (Brake System Plausibility Device)",
+              "bold": true
+            },
+            {
+              "text": " is a safety system that compares the vehicle's braking and drive states to detect abnormal conditions."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We designed a circuit that evaluates multiple input signals to identify an abnormal condition and output the necessary control signal."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "AVI"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/40b8200a5f988060a2d3cdf4a6e7f5d6-en-4.png",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "AVI (Accumulator Voltage Indicator)",
+              "bold": true
+            },
+            {
+              "text": " displays the status of the vehicle's high-voltage system."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We designed a circuit that checks the high-voltage system's status and displays it so the driver and crew can monitor it."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": [
+            {
+              "text": "RTD"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/40b8200a5f988060a2d3cdf4a6e7f5d6-en-5.png",
+          "caption": []
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "RTD (Ready to Drive)",
+              "bold": true
+            },
+            {
+              "text": " alerts the driver and people nearby when the vehicle is ready to drive."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We designed a control circuit that checks whether the vehicle is ready to drive and notifies the driver once the required conditions are met."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Once the circuit designs were complete, we moved on to laying out the PCBs so the schematics could be turned into physical boards..."
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/40b8200a5f988060a2d3cdf4a6e7f5d6-en-6.png",
+          "caption": [
+            {
+              "text": "KiCad PCB Editor - BSPD"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Component placement and routing in KiCad PCB Editor"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/notion/40b8200a5f988060a2d3cdf4a6e7f5d6-en-7.png",
+          "caption": [
+            {
+              "text": "KiCad 3D Viewer - BSPD"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "We're progressing through the circuit design and layout for each electrical PCB. Once a design is complete, we'll do a final review of the manufacturing files and have the board made by "
+            },
+            {
+              "text": "JLCPCB",
+              "bold": true
+            },
+            {
+              "text": ". Then we'll assemble the components ourselves and test each board individually before testing everything together in the car."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "Most of the LV team members are using KiCad for the first time, but everyone's working hard. I'm proud of them haha. You really notice how capable GPT has become when you're designing circuits, too haha."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": [
+            {
+              "text": "In the next build log, I'll introduce the PCBs manufactured by JLCPCB and show you how we assembled them."
             }
           ]
         }
@@ -1533,69 +4652,6 @@
           ]
         }
       ]
-    }
-  },
-  {
-    "slug": "40b8200a5f988060a2d3cdf4a6e7f5d6",
-    "category": null,
-    "team": null,
-    "author": "김예원",
-    "date": "2026-08-01",
-    "cover": null,
-    "thumb": null,
-    "title": {
-      "ko": "",
-      "en": ""
-    },
-    "excerpt": {
-      "ko": "",
-      "en": ""
-    },
-    "body": {
-      "ko": [],
-      "en": []
-    }
-  },
-  {
-    "slug": "40b8200a5f9880d989adfc7f69f4742b",
-    "category": null,
-    "team": null,
-    "author": "김예원",
-    "date": "2026-07-01",
-    "cover": null,
-    "thumb": null,
-    "title": {
-      "ko": "",
-      "en": ""
-    },
-    "excerpt": {
-      "ko": "",
-      "en": ""
-    },
-    "body": {
-      "ko": [],
-      "en": []
-    }
-  },
-  {
-    "slug": "4178200a5f98809eb5b9ef1e7747af03",
-    "category": null,
-    "team": null,
-    "author": "김예원",
-    "date": "2026-06-04",
-    "cover": null,
-    "thumb": null,
-    "title": {
-      "ko": "",
-      "en": ""
-    },
-    "excerpt": {
-      "ko": "",
-      "en": ""
-    },
-    "body": {
-      "ko": [],
-      "en": []
     }
   }
 ]

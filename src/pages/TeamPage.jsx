@@ -3,7 +3,7 @@ import Reveal from '../components/ui/Reveal.jsx'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
 import PageHero from '../components/ui/PageHero.jsx'
 import { ArrowUpRight, GitHubIcon, InstagramIcon, LinkedInIcon, MailIcon } from '../components/ui/Icons.jsx'
-import { teams } from '../data/team.js'
+import { advisorCard, teams } from '../data/team.js'
 import { advisors, memberGroups } from '../data/members.js'
 import useLang from '../i18n/LanguageContext.js'
 import cx from '../lib/cx.js'
@@ -11,6 +11,9 @@ import { url } from '../lib/url.js'
 import { ROSTER_ENABLED } from '../data/site.js'
 
 const groupSize = Object.fromEntries(memberGroups.map((g) => [g.id, g.members.length]))
+
+/* the sub-teams, then the faculty advisor (whose card jumps to the advisor section, not a member group) */
+const cards = [...teams, advisorCard]
 
 /* How each `contact` field becomes a link. */
 const contactLinks = {
@@ -38,7 +41,7 @@ export default function TeamPage() {
             <SectionHeading title="What We Do" />
           </Reveal>
           <div className="mt-12 grid grid-cols-2 gap-4 tablet:grid-cols-1">
-            {teams.map((team, i) => (
+            {cards.map((team, i) => (
               <Reveal key={team.img} delay={(i % 2) * 120}>
                 {/* each card jumps to that group's members below */}
                 <SubCard
@@ -59,7 +62,7 @@ export default function TeamPage() {
                   <span className="flex flex-col pr-3">
                     <span className="mb-2 font-display text-20 font-bold tracking-snug">{team.name}</span>
                     <span className="text-15 leading-6 break-keep text-fg-body">{team.desc[lang]}</span>
-                    {ROSTER_ENABLED && (
+                    {ROSTER_ENABLED && groupSize[team.img] !== undefined && (
                       <span className="mt-3.5 inline-flex items-center gap-1.5 font-ui text-13 font-semibold text-brand-end">
                         {groupSize[team.img]} {copy.people}
                         <ArrowUpRight className="size-3.5 transition-[translate] duration-300 ease-out group-hover/sub:translate-x-0.5 group-hover/sub:-translate-y-0.5" />

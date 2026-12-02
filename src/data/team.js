@@ -44,3 +44,14 @@ export const teams = [
     desc: { ko: '첫 엔진 바하 차량에 도전하는 신입생 팀입니다.', en: 'A freshman team taking on our first combustion-engine Baja car.' },
   },
 ]
+
+/*
+ * The faculty advisor's card, after the sub-teams in /team's What We Do only (not counted as a sub-team
+ * elsewhere). TODO: add /images/team-advisor.jpg and remove `photo: false`.
+ */
+export const advisorCard = {
+  name: 'FACULTY ADVISOR',
+  img: 'advisor',
+  photo: false,
+  desc: { ko: '이재욱 교수님. G-BungE의 지도교수로 팀을 이끌어 주십니다.', en: 'Prof. Jaewook Lee, our faculty advisor, who guides the team.' },
+}
