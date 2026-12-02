@@ -274,6 +274,17 @@
         "ko": "각종 전동공구류",
         "en": "a range of power tools"
       }
+    },
+    {
+      "name": "E-Mobility Design Optimization Lab.",
+      "main": true,
+      "logo": "/images/sponsors/emdol.png",
+      "url": "https://sites.google.com/view/e-mobility-design-opt-lab/",
+      "about": {
+        "ko": "E-Mobility Design Optimization Lab.은 G-BungE의 지도교수님이신 이재욱 교수님의 연구실입니다. 교수님께서는 지도교수로서 팀이 나아갈 방향을 함께 고민하고 이끌어 주십니다.",
+        "en": "The E-Mobility Design Optimization Lab. is the lab of Prof. Jaewook Lee, G-BungE's faculty advisor. As our advisor, he helps the team find its direction and guides us along the way."
+      },
+      "support": null
     }
   ]
 }

@@ -27,7 +27,7 @@ const fillersFor = (count, cols) => {
     cx(k < desk ? 'block' : 'hidden', k < tab ? 'tablet:block' : 'tablet:hidden', k < phone ? 'mobile:block' : 'mobile:hidden'),
   )
 }
-const mainFillers = fillersFor(mains.length, [3, 3, 1])
+const mainFillers = fillersFor(mains.length, [4, 2, 1])
 const fillers = fillersFor(others.length, [5, 3, 2])
 
 /* the + in a tile's corner that says the logo opens more */
@@ -88,7 +88,7 @@ export default function SponsorsPage() {
             <SectionHeading title="Main Sponsors" align="center" />
             <p className="mt-4 t-body break-keep text-fg-body">{copy.partnersLead}</p>
           </Reveal>
-          <Reveal as="ul" className="grid w-[calc(100%+1px)] grid-cols-3 border-t border-line mobile:grid-cols-1">
+          <Reveal as="ul" className="grid w-[calc(100%+1px)] grid-cols-4 border-t border-line tablet:grid-cols-2 mobile:grid-cols-1">
             {mains.map((partner) => (
               <LogoTile key={partner.name} partner={partner} main onOpen={() => setOpen(partners.indexOf(partner))} />
             ))}

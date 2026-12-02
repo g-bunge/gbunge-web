@@ -47,11 +47,10 @@ export const teams = [
 
 /*
  * The faculty advisor's card, after the sub-teams in /team's What We Do only (not counted as a sub-team
- * elsewhere). TODO: add /images/team-advisor.jpg and remove `photo: false`.
+ * elsewhere).
  */
 export const advisorCard = {
   name: 'FACULTY ADVISOR',
   img: 'advisor',
-  photo: false,
   desc: { ko: '이재욱 교수님. G-BungE의 지도교수로 팀을 이끌어 주십니다.', en: 'Prof. Jaewook Lee, our faculty advisor, who guides the team.' },
 }
