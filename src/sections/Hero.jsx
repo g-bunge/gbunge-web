@@ -8,6 +8,9 @@ import { heroImages } from '../data/hero.js'
 import cx from '../lib/cx.js'
 import { url } from '../lib/url.js'
 
+/* which hero logo to show for now: 'santa' (Santa hat), 'reindeer' (antlers and red nose), both with | GIST, or null for the regular G-BungE | GIST logo */
+const HOLIDAY_LOGO = 'santa'
+
 export default function Hero() {
   const scrollY = useScrollY()
   const { lang, t } = useLang()
@@ -30,7 +33,13 @@ export default function Hero() {
 
       <div className="relative z-1 flex -translate-y-3.5 flex-col items-center" style={{ opacity: Math.max(0, 1 - scrollY / 600) }}>
         <h1>
-          <img className="w-[min(395px,69vw)] animate-hero-in" src={url('/images/logo-hero.png')} alt="G-BungE | GIST" />
+          {HOLIDAY_LOGO === 'santa' ? (
+            <img className="w-[min(415px,72vw)] animate-hero-in" src={url('/images/logo-hero-holiday-gist.png')} alt="G-BungE | GIST" />
+          ) : HOLIDAY_LOGO === 'reindeer' ? (
+            <img className="w-[min(400px,69vw)] animate-hero-in" src={url('/images/logo-hero-reindeer-gist.png')} alt="G-BungE | GIST" />
+          ) : (
+            <img className="w-[min(395px,69vw)] animate-hero-in" src={url('/images/logo-hero.png')} alt="G-BungE | GIST" />
+          )}
         </h1>
         {/* the negative right margin cancels the trailing letter-space so the line stays centred */}
         <p
