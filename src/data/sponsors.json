@@ -285,6 +285,16 @@
         "en": "The E-Mobility Design Optimization Lab. is the lab of Prof. Jaewook Lee, G-BungE's faculty advisor. As our advisor, he helps the team find its direction and guides us along the way."
       },
       "support": null
+    },
+    {
+      "name": "TKFAN",
+      "logo": "/images/sponsors/tkfan.svg",
+      "url": "https://www.tkfan.com",
+      "about": null,
+      "support": {
+        "ko": "쿨링팬",
+        "en": "cooling fans"
+      }
     }
   ]
 }
