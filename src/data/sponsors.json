@@ -290,7 +290,10 @@
       "name": "TKFAN",
       "logo": "/images/sponsors/tkfan.svg",
       "url": "https://www.tkfan.com",
-      "about": null,
+      "about": {
+        "ko": "팬, 블로워, 열관리 솔루션을 만드는 중국 기업입니다.",
+        "en": "A Chinese manufacturer of fans, blowers and thermal solutions."
+      },
       "support": {
         "ko": "쿨링팬",
         "en": "cooling fans"
